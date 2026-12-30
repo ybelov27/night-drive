@@ -4,14 +4,35 @@
 
 [BMWM3_01.wav by ikbenraar](https://freesound.org/people/ikbenraar/sounds/415276/) © 2018 ikbenraar, licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). Recorded on an airstrip in Belgium. The model year is unspecified. For this game the acceleration and overrun were excerpted, filtered, retuned by firing frequency, looped and mixed with the V8 and BMW 320 recordings below. Eight speed ranges follow the simulated tachometer. The recording artist has no affiliation with the game.
 
+### Cockpit mix
+
+[Web Audio](../src/sfx.ts) and the [native mixer](../Unreal/Source/NightDrive/Private/HudsonAudio.cpp) advance the pull and overrun recordings together. The offline preparation limits the loudest steady harmonic against the rest of each recording, then a narrow filter follows the fourth crank order during playback. This keeps the firing pulses audible while reducing their steady whistle. A low-pass copy of the 3,360 RPM take runs at half the normal rate to reinforce the lower bank pulses. Both layers share the tachometer clock.
+
+A second 3.7-second sample holds two independent mono sources. The left channel carries impact-rich BMW 320 idle noise, using the settled part of the starter recording. The right blends short sections of BMW M3 and GranTurismo launches. Both have narrow engine tones removed before overlap mixing. The valve-cover rattle is strongest as the starter catches, at idle and when lifting off. The airbox breath swells when opening the throttle. Their independent playback speeds vary with RPM, so holding a steady rev does not repeat the same mechanical detail on every two-second engine loop. These layers approximate an E92 cockpit using the credited recordings. They are not isolated microphone tracks from an S65.
+
+A pressure envelope fills over 58 ms and decays over 145 ms. The difference between throttle demand and this envelope brings out intake noise on a sudden press and exhaust on release. The 104 ms upshift reduces intake torque, keeps the exhaust audible and briefly reloads the intake as the clutch engages. The side glass returns two short, unequal reflections that fade as the window opens. These effects run on the vehicle bus. Music keeps its independent volume and processing.
+
+### Level checks
+
+Run `node tools/sfx-engine.mjs` for a 13-second stereo cockpit sample at `artifacts/sfx/engine/cockpit.wav` using the live browser mixer. It cranks, idles, accelerates, shifts once, lifts and shuts off. The demo uses a scripted RPM sweep with no wind or music.
+
+Run `node tools/sfx-audit.mjs` to render isolated effects in an offline audio context at 44.1 and 48 kHz. The standalone [native checks](../tools/verify-audio.cpp) run at 48 kHz using the cooked bank. Both hold 3,360 RPM and measure the energy at 112 and 224 Hz, compare idle, loaded acceleration, torque cut, pickup and overrun, measure the rattle and airbox response, then check output headroom and silence after shutoff. This measures digital output. Speaker and headphone balance still need a listening check.
+
+### Native buffering
+
+The Mac platform mixer requests four output buffers. At 48 kHz with 1,024-frame callbacks, the two added periods provide up to 43 ms of extra scheduling margin and can add the same amount of output latency. The procedural voice primes a stereo period before playback and batches the usual two 512-frame source requests into one queue copy. It counts samples already available so the first refill cannot double the primed amount.
+
+The render thread keeps the previous control snapshot if the game thread is busy. One-shots occupy a compact pool and finish on their own sample clocks. The standalone test holds the producer lock for 96 requests, checks that existing sound continues and verifies that a pending switch is consumed once. A stall of the audio device itself can still exhaust the finite output reserve.
+
 ## Field recordings and Foley
 
 The following contributors released their recordings under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/). Clips were trimmed, levelled, filtered and, where needed, looped or timed to the motion of the car.
 
 - [GranTurismo V8 idle and launch by myeclecticself](https://freesound.org/people/myeclecticself/sounds/585215/) supplies the uneven bank pulses and intake sound.
 - [BMW 320 engine start by joanfelipsound](https://freesound.org/people/joanfelipsound/sounds/57939/) supplies the starter and idle detail.
+- [Mallory_Lowe_001_car.wav by mjl1551](https://freesound.org/people/mjl1551/sounds/620028/) supplies the dashboard warning chime. The recording captures a BMW starting. The exact model and original warning are unspecified. We isolated the single chime from 0.262 to 1.842 seconds, filtered the starter and handling noise, shortened the decay and mixed it in mono at the instrument panel.
 - [Lotus Elise gear changes by conicity](https://freesound.org/people/conicity/sounds/697837/) accompany a torque cut between gears.
-- [Car air vent by RutgerMuller](https://freesound.org/people/RutgerMuller/sounds/50901/) supplies the fan and switch.
+- [Car air vent by RutgerMuller](https://freesound.org/people/RutgerMuller/sounds/50901/) supplies the fan and switch. For each manual paddle press the switch recording is retuned for a close click and a lighter spring return about 100 ms later, panned toward the hand. The sound follows a press even when the ratio is blocked. Automatic changes only play the gearbox cue.
 - [Electric windows by Gutek](https://freesound.org/people/Gutek/sounds/109194/) supply both directions of window travel.
 - [S63 AMG horn by marcelweiss](https://freesound.org/people/marcelweiss/sounds/505322/) supplies the horn.
 - [Interior highway drive by gecop](https://freesound.org/people/gecop/sounds/521766/) and [wet highway by bmacphail](https://freesound.org/people/bmacphail/sounds/795866/) supply road noise.
@@ -41,6 +62,14 @@ The following recordings and Foley were released under [CC0 1.0 Universal](https
 The wheel and dashboard combine custom geometry with measured surface detail. [Leather Red 02 by Rob Tuytel](https://polyhaven.com/a/leather_red_02) is distributed by Poly Haven under [CC0](https://polyhaven.com/license). The game includes the original 1K OpenGL normal and packed occlusion, roughness and metalness maps from that asset. It uses its own dark leather colors.
 
 The dashboard blends three projections in each part’s local frame. The steering wheel has a separate continuous unwrap. Two grain scales and a clear coat follow the leather as it turns. The rim has a polished band at each grip, the center pad has a more pronounced grain and the dashboard has a rougher finish. Buttons, aluminum, clear enamel, carbon weave and the headliner have separate responses to light. The procedural textures on the other surfaces are generated locally.
+
+## Road
+
+The tarmac includes Poly Haven’s [Aerial Asphalt 01 by Rob Tuytel](https://polyhaven.com/a/aerial_asphalt_01) and [Asphalt Track by Dimitrios Savva](https://polyhaven.com/a/asphalt_track), both under [CC0](https://polyhaven.com/license). The original 1K color and OpenGL normal maps ship locally. Two crossed scales of surveyed weathering break up the repeating wheel paths. Near the car, the fine normal map follows the porous asphalt surface. Pooled water levels out the rough microstructure. Neither surface changes the actual standing-water field under the tires.
+
+## Rock cuts
+
+The forest highway uses the 1K color and height maps from [Cliff Side](https://polyhaven.com/a/cliff_side), photographed by James Ray Cock and Dario Barresi and processed by Jenelle van Heerden. Poly Haven distributes the scan under [CC0](https://polyhaven.com/license). The game cools the sedimentary rock's original color to suggest the gray stone of the Hudson Highlands. A displaced mesh forms the stepped ledges. The shader wraps the scan over the broken ends and uses the height map to light small fractures and settle snow on upward-facing surfaces.
 
 
 The MIT License
