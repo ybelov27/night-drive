@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#06090e">
+<meta name="referrer" content="no-referrer">
+<link rel="preload" as="script" href="./drive-9d84b957f59cd4.js">
+<meta name="description" content="A first-person night drive beside the Hudson. Change the weather or drop in your own music.">
+<title>Night Drive · M3</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1118'/%3E%3Cpath d='M6 25Q2 8 16 8t10 17' fill='none' stroke='%23e8ded3' stroke-width='2'/%3E%3Cpath d='M16 21l7-10' stroke='%23ff6047' stroke-width='3'/%3E%3C/svg%3E">
+<style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{color-scheme:dark;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:#fcfbf9;background:#040607;font-size:14px;-webkit-font-smoothing:antialiased;--line:#ffffff19;--muted:#b4b7bc;--accent:#ff735e;--gutter:clamp(20px,3.45vw,90px);--top:clamp(20px,5.2vh,82px)}
+body{position:fixed;inset:0;margin:0;overscroll-behavior:none;user-select:none;overflow:hidden}
+button,input,select{appearance:none;-webkit-appearance:none;outline:0;color:inherit;font:inherit;letter-spacing:inherit;background:none;border:none;margin:0;padding:0}
+button,select,input[type=range]{cursor:pointer}
+[hidden]{display:none!important}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid white;outline-offset:2px}
+button:disabled{opacity:.36;cursor:default}
+svg{display:block;flex-shrink:0}
+#game{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#game:active{cursor:grabbing}
+#game:focus{outline:none}
+#interface{position:absolute;inset:0;pointer-events:none}
+#interface>*{pointer-events:auto}
+#interface .passive{pointer-events:none}
+#tools{position:absolute;right:max(var(--gutter),env(safe-area-inset-right));top:max(var(--top),env(safe-area-inset-top));display:flex;align-items:center;gap:clamp(2px,.47vw,15px);z-index:6}
+.icon{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;color:rgba(251,252,255,.87);transition:color .15s,background .15s}
+.icon:hover,.icon[aria-expanded=true]{background:#ffffff17;color:white}
+#tools .icon{position:relative;height:clamp(34px,2.45vw,53px);width:clamp(34px,2.45vw,53px);filter:drop-shadow(0 1px 4px #000b)}
+#tools .icon svg{width:clamp(18px,1.23vw,28px);height:auto}
+#tools [data-label]::after{content:attr(data-label);white-space:nowrap;position:absolute;top:calc(100% + 10px);left:50%;translate:-50% -2px;background:rgba(18,21,23,.96);padding:7px 10px;font-size:11.5px;letter-spacing:.07px;border-radius:7px;opacity:0;pointer-events:none;transition:opacity .16s,translate .16s}
+#tools [data-label]:last-child::after{left:auto;right:-8px;translate:0 -2px}
+@media(hover:hover){#tools:not(.busy) [data-label]:is(:hover,:focus-visible)::after{opacity:1;translate:-50% 0;transition-delay:.46s}
+#tools:not(.busy) [data-label]:last-child:is(:hover,:focus-visible)::after{translate:0 0}}
+#tools button[data-lit=true]{color:#ffb890}
+#readout{position:absolute;left:max(var(--gutter),env(safe-area-inset-left));bottom:max(5.1vh,env(safe-area-inset-bottom));font-size:clamp(42px,min(3.62vw,7.2vh),92px);font-variant-numeric:tabular-nums;filter:drop-shadow(0 2px 6px #0009);width:3.32em;line-height:1}
+.speedline{display:flex;align-items:baseline;gap:.16em}
+#digits{font-weight:530;line-height:.92;letter-spacing:-.059em;text-align:left;min-width:.622em}
+#unit{font-size:.213em;color:#dededb;letter-spacing:.12em;font-weight:560}
+#gear{font-size:.35em;margin-left:auto;border-left:1px solid #ffffff50;padding:.18em 0 .13em .61em;font-weight:470;align-self:center;letter-spacing:-.028em}
+#gear.manual{color:#ffb475}
+#gear.upshift{color:#ff5444}
+#rev{position:relative;height:clamp(3px,.082em,7px);margin-top:.19em;transform:skewX(-23deg);mask-image:repeating-linear-gradient(90deg,#000 0 3.68%,transparent 3.68% 4.7619%);-webkit-mask-image:repeating-linear-gradient(90deg,#000 0 3.68%,transparent 3.68% 4.7619%);background:linear-gradient(90deg,#f6f7fa45 0% 76%,#ffc06e99 76% 90%,#f05247c2 90%)}
+#needle{position:absolute;inset:0;background:#f9f8f5;transform:scaleX(.31);transform-origin:left}
+#slip{position:absolute;top:calc(100% + .79em);font-size:.197em;letter-spacing:.14em;font-weight:550;color:#ffb262;text-transform:uppercase}
+.gearbox.seg{grid-template-columns:1fr 1.45fr 1fr}
+.gearbox.seg button:first-child,.gearbox.seg button:last-child{font-size:17px;line-height:1}
+#notice{position:absolute;left:50%;bottom:7.2%;text-align:center;transform:translateX(-50%);z-index:20;background:#0f1115d4;border-radius:30px;border:1px solid #ffffff1a;padding:10px 16px;max-width:80vw;text-shadow:0 1px 4px #0007;font-size:12px;font-weight:475;letter-spacing:.012em;backdrop-filter:blur(25px);opacity:0;transition:opacity .18s}
+#notice.shown{opacity:1}
+#sheet{position:absolute;z-index:5;right:max(var(--gutter),env(safe-area-inset-right));top:calc(max(var(--top),env(safe-area-inset-top)) + clamp(34px,2.45vw,53px) + 13px);width:min(calc(100vw - 30px),341px);max-height:calc(100dvh - var(--top) - 86px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:19px 20px 18px;border:1px solid #ffffff1f;border-radius:19px;background:linear-gradient(134deg,rgba(28,30,33,.89),rgba(12,14,18,.85));box-shadow:inset 0 1px #ffffff07,0 16px 56px #0005;backdrop-filter:blur(32px) saturate(.86);-webkit-backdrop-filter:blur(32px) saturate(.86);animation:enter .18s ease-out}
+@keyframes enter{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+#sheet[data-tab=controls]{width:min(calc(100vw - 30px),371px)}
+#sheet header{display:flex;align-items:center;justify-content:space-between;line-height:1.1;margin:-3px -6px 17px 0}
+h1,h2,h3,p{margin:0}
+h2{font-weight:580;letter-spacing:-.035em;font-size:19px}
+h3{color:var(--muted);font-size:11px;font-weight:570;letter-spacing:.075em;text-transform:uppercase;margin-bottom:12px}
+h3.section{margin-top:21px}
+#sheet header .icon{width:29px;height:29px}
+#sheet header svg,.xsmall svg{height:17px;width:17px}
+#sheet header .icon,.quiet{color:var(--muted)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:15px;font-size:13px;min-height:39px}
+.line{height:1px;background:var(--line);margin:13px 0}
+small,.hint,.time{font-size:12px;line-height:1.45;color:var(--muted)}
+.hint{margin:10px 0 1px}
+.choices{display:flex;align-items:stretch;justify-content:space-around;gap:4px;margin-inline:-4px}
+.choices button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;font-size:11.5px;color:#cecfd3;padding:12px 0;border-radius:10px}
+.choices button:hover,.seg button:hover{background:#ffffff0e}
+.choices button.on,.seg button.on,.queue button.current{color:white;background:#ffffff1a}
+.choices svg{width:22px;height:22px}
+.seg{display:flex;justify-content:space-between;flex:1;gap:2px;border-radius:10px;background:#0003;padding:3px}
+.seg[aria-label="Rendering"] button{padding:8px 2px;min-width:0}
+.seg button{flex:1;text-align:center;border-radius:7px;padding:8px 9px;font-weight:480;font-size:12px;color:#c2c4c7}
+.switch{width:34px;height:21px;border-radius:20px;background:#ffffff29;position:relative;transition:background .2s}
+.switch:after{content:"";position:absolute;width:15px;height:15px;border-radius:50%;top:3px;left:3px;background:white;box-shadow:0 1px 3px #0003;transition:transform .15s}
+.switch[aria-checked=true]{background:#db664d}
+.switch[aria-checked=true]:after{transform:translateX(13px)}
+.tabs{display:flex;gap:19px;border-bottom:1px solid var(--line);margin:-7px 0 11px}
+.tabs button{color:var(--muted);border-bottom:1px solid transparent;padding:3px 0 11px;font-size:13px}
+.tabs button.on{color:white;border-bottom-color:white}
+.bind{display:flex;align-items:center;justify-content:space-between;font-size:13px;height:32px;gap:12px}
+.bind div{display:flex;gap:4px}
+kbd{background:#ffffff10;font:500 11.5px -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;color:#e4e4e6;padding:4px 6px;text-align:center;min-width:23px;line-height:1.1;border-radius:5px;box-shadow:inset 0 0 0 1px #ffffff15}
+.action{display:flex;align-items:center;justify-content:center;width:100%;background:#ffffff14;gap:8px;font-size:13px;font-weight:510;padding:11px;border-radius:10px}
+.action:hover{background:#ffffff20}
+.action svg{height:18px;width:18px}
+#droparea{border:1px dashed #ffffff45;text-align:center;color:#efefee;padding:25px 10px 21px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;background:#ffffff05;font-size:14px;border-radius:12px;width:100%;cursor:pointer}
+#droparea:hover{background:#ffffff10}
+#droparea svg{width:28px;height:28px;margin-bottom:7px}
+#picker{display:none}
+#drop{position:absolute;inset:22px;border:1px dashed #ffffffbe;display:grid;place-items:center;z-index:11;background:#10151acf;backdrop-filter:blur(9px);border-radius:24px;font-size:20px;font-weight:450}
+#seek{width:100%;margin:6px 0 0}
+input[type=range]{border-radius:5px;background:transparent;height:18px;width:138px;padding:0}
+input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:5px;background:linear-gradient(to right,#f1f1f2 var(--p,0%),#ffffff2e var(--p,0%))}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:11px;height:11px;margin-top:-4px;border-radius:50%;background:white}
+input[type=range]::-moz-range-track{height:3px;border-radius:5px;background:#fff3}
+input[type=range]::-moz-range-progress{background:#fff}
+input[type=range]::-moz-range-thumb{background:white;border:none;border-radius:50%;width:11px;height:11px}
+#transport{display:flex;align-items:center;justify-content:center;gap:21px;margin:9px 0 19px}
+#transport #toggle{width:44px;height:44px;background:#fffffff2;border-radius:50%;color:#141518}
+#transport #toggle svg{width:22px;height:22px}
+#transport svg{width:19px;height:19px}
+.trackline{display:flex;align-items:center;gap:16px;margin:3px 0 10px}
+.trackline strong{font-size:16px;letter-spacing:-.02em;line-height:1.23;font-weight:510;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+#levels{height:23px;width:34px}
+.time{font-variant-numeric:tabular-nums;display:flex;justify-content:space-between;font-size:11px}
+.queue{max-height:140px;overflow:auto;margin:12px -4px 14px;scrollbar-width:thin}
+.queue>div{display:flex;gap:1px;align-items:center;margin:2px}
+.queue button:first-child{display:flex;align-items:center;gap:12px;border-radius:7px;min-width:0;padding:9px;flex:1;text-align:left;font-size:12px}
+.queue button span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.queue button:hover{background:#ffffff0e}
+.queue button:last-child{width:27px;height:27px}
+.queue button:last-child svg{width:15px;height:15px}
+.queue em{font-style:normal;font-size:11px;color:var(--muted);width:14px;text-align:center}
+#credit{font-size:12px;color:#c5c7cd;line-height:1.6;user-select:text;padding-right:2px}
+#credit h3{margin:19px 0 4px}
+#credit p{margin:0 0 10px}
+#credit a{color:#fcf7f2;text-decoration-color:#fff6;text-underline-offset:2px}
+#frames{font-variant-numeric:tabular-nums;font-size:11px;position:absolute;left:var(--gutter);top:var(--top);color:#e5e5e6;letter-spacing:.07em;text-shadow:0 0 5px #000b}
+#touch{display:none;bottom:calc(17px + env(safe-area-inset-bottom));left:max(20px,env(safe-area-inset-left));right:max(20px,env(safe-area-inset-right));justify-content:space-between;position:absolute;touch-action:none}
+#touch>div{display:flex;gap:10px}
+#touch button{touch-action:none;display:grid;place-items:center;width:clamp(48px,8vw,76px);height:clamp(55px,9vw,76px);border-radius:18px;border:1px solid #ffffff38;background:#10121847;color:#f7f7f7}
+#touch button.down{background:#fff4}
+#touch svg{height:27px;width:27px}
+#overlay{position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent 70%,#06070a28);opacity:0;transition:opacity .25s}
+#interface.paused #overlay{opacity:1}
+#resume{position:absolute;inset:0;margin:auto;width:68px;height:68px;display:grid;place-items:center;background:#0a0c10b0;backdrop-filter:blur(20px);border:1px solid #fff2;border-radius:50%;box-shadow:0 2px 14px #0003}
+#resume svg{width:29px;height:29px}
+#interface.hide :is(#tools,#readout,#frames,#touch){visibility:hidden;pointer-events:none}
+#start{position:fixed;inset:0;background:radial-gradient(ellipse at 53% 70%,#151b22,#050609 78%);z-index:50;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;transition:opacity .44s;pointer-events:none}
+#start span{text-transform:uppercase;font-weight:450;font-size:12px;letter-spacing:.26em}
+#start i{width:115px;overflow:hidden;background:#ffffff16;height:1px;display:block}
+#start i:before{display:block;background:#ff785b;width:40%;height:100%;content:"";animation:pulse 1.1s infinite alternate ease-in-out}
+#start.error{padding:20px;text-align:center;pointer-events:auto}
+#start.error i{display:none}
+#start.error small{max-width:34em}
+#start.done{opacity:0}
+@keyframes pulse{to{transform:translateX(150%)}}
+@media(pointer:coarse){#touch{display:flex}#readout{bottom:calc(112px + env(safe-area-inset-bottom));font-size:43px}#tools .icon{width:39px;height:39px}}
+@media(max-width:660px){:root{--top:16px;--gutter:16px}#tools{gap:0;justify-content:space-between}#tools .icon{width:clamp(33px,10vw,39px)}#tools .icon svg{width:19px}#sheet{max-height:calc(100dvh - 94px - env(safe-area-inset-top))}#notice{bottom:20%;font-size:11px;width:max-content}#frames{top:69px}#readout{font-size:42px}}
+@media(max-height:545px){:root{--top:9px;--gutter:17px}#sheet{padding:13px 16px;max-height:calc(100dvh - 74px);top:55px}#readout{bottom:16px;font-size:39px}#notice{bottom:26%}}
+@media(max-height:545px) and (pointer:coarse){#readout{bottom:14px;left:50%;transform:translateX(-50%);font-size:35px}#touch{bottom:13px}#tools .icon{width:37px;height:36px}}
+@media(pointer:coarse){#sheet{max-height:calc(100dvh - max(var(--top),env(safe-area-inset-top)) - 165px - env(safe-area-inset-bottom))}}
+@media(max-height:545px) and (pointer:coarse){#sheet{max-height:calc(100dvh - 149px - env(safe-area-inset-bottom))}#touch{bottom:max(13px,env(safe-area-inset-bottom))}#readout{bottom:max(18px,env(safe-area-inset-bottom))}}
+@media(pointer:coarse) and (max-width:540px) and (min-height:546px){#sheet{max-height:calc(100dvh - 237px - env(safe-area-inset-bottom) - env(safe-area-inset-top))}}
+@media(min-width:700px) and (min-height:546px) and (pointer:fine){
+ #tools{top:auto;bottom:calc(5.1vh - 6px);background:linear-gradient(120deg,#15171b59,#070a0d77);border:1px solid #fff1;gap:1px;padding:4px 6px;backdrop-filter:blur(14px);border-radius:15px}
+ #tools [data-label]::after{top:auto;bottom:calc(100% + 14px)}
+ #tools .icon{height:clamp(34px,2.75vw,49px);width:clamp(37px,2.91vw,52px)}
+ #tracks,#max{margin-left:11px}
+ #tracks::before,#max::before{content:"";pointer-events:none;position:absolute;left:-6px;width:1px;height:43%;background:#ffffff30}
+ #sheet{top:auto;bottom:calc(5.1vh + clamp(34px,2.75vw,49px) + 15px);border-radius:16px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+#interface.instruments{visibility:hidden}
+
+#start:not(.error){background:radial-gradient(ellipse at 45% 45%,#20252c,#080a0e 75%)}
+#start:not(.error) span{font-size:clamp(16px,1.22vw,25px);font-weight:470;letter-spacing:.26em;padding-left:.26em}
+#start:not(.error) i{width:clamp(183px,14vw,300px);height:2px}
+#start:not(.error) i:before{animation:none;transform-origin:left;width:100%;transform:scaleX(var(--loaded,0));transition:transform .14s;background:linear-gradient(90deg,#fd874d,#ffb169)}
+#start:not(.error) small{font-variant-numeric:tabular-nums;color:#c0c8d3;font-size:12px;letter-spacing:.09em;min-height:15px}
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="Night Drive in a BMW M3. Press W A S D or arrow keys to take over driving, question mark for all controls." tabindex="0"></canvas>
+<main id="interface"></main>
+<div id="start" role="status"><span>Night Drive</span><i></i><small></small></div>
+<noscript>Enable JavaScript to start the drive.</noscript>
+<!-- Includes Three.js. The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+ -->
+<script>
+function meshFilter(bytes,reverse){
+  const view=new DataView(bytes.buffer,bytes.byteOffset,bytes.length)
+  const end=20+view.getUint32(12,true)
+  const spec=JSON.parse(new TextDecoder().decode(bytes.subarray(20,end)))
+  const done=new Set()
+  for(const a of spec.accessors){
+    if(done.has(a.bufferView))continue
+    done.add(a.bufferView)
+    if(!['SCALAR','VEC2','VEC3'].includes(a.type))continue
+    const b=spec.bufferViews[a.bufferView]
+    const pitch=b.byteLength/a.count
+    if(!Number.isInteger(pitch)||pitch>24)continue
+    const start=end+8+(b.byteOffset||0)
+    const work=new Uint8Array(bytes.subarray(start,start+b.byteLength))
+    for(let k=0;k<pitch;k++){
+      let previous=0
+      for(let j=0;j<a.count;j++){
+        const plain=j*pitch+k,plane=k*a.count+j
+        if(reverse){
+          previous=(previous+work[plane])&255
+          bytes[start+plain]=previous
+        }else{
+          const v=work[plain]
+          bytes[start+plane]=v-previous
+          previous=v
+        }
+      }
+    }
+  }
+  return bytes
+}
+(async function launch(bundles,total,app){
+  const el=document.querySelector('#start'),line=el.querySelector('small')
+  const assets=globalThis.__nightAssets=[]
+  let loaded=0
+  function progress(bytes){
+    loaded+=bytes
+    const ratio=Math.min(1,loaded/total)
+    el.style.setProperty('--loaded',String(.014+.946*ratio))
+    line.textContent=ratio===1?'Starting engine':Math.floor(ratio*100)+'%'
+  }
+  async function download(bundle){
+    let used=0
+    for(let attempt=0;attempt<3;attempt++){
+      try{
+        const res=await fetch(bundle.name,{cache:attempt?'reload':'default',credentials:'omit'})
+        if(!res.ok||!res.body)throw Error('Download failed')
+        const stream=res.body.pipeThrough(new TransformStream({
+          transform(bytes,ctrl){used+=bytes.length;progress(bytes.length);ctrl.enqueue(bytes)}
+        }))
+        const data=new Uint8Array(await new Response(bundle.gz?stream.pipeThrough(new DecompressionStream('gzip')):stream).arrayBuffer())
+        if(used!==bundle.size)throw Error('Incomplete transfer')
+        let at=0
+        const reading=bundle.table.map(([id,length,type,mesh])=>{
+          const block=data.subarray(at,at+length)
+          at+=length
+          if(block.length!==length)throw Error('Truncated data')
+          const blob=new Blob([mesh?meshFilter(block,true):block],{type})
+          return new Promise((ok,fail)=>{
+            const r=new FileReader()
+            r.onerror=fail;r.onload=()=>{assets[id]=r.result;ok()}
+            r.readAsDataURL(blob)
+          })
+        })
+        await Promise.all(reading)
+        return
+      }catch(e){
+        if(attempt===2)throw e
+        progress(-used);used=0
+        await new Promise(ok=>setTimeout(ok,400*(1+attempt)))
+      }
+    }
+  }
+  const fail=(title,message)=>{
+    el.className='error'
+    el.querySelector('span').textContent=title
+    line.textContent=message
+  }
+  if(!('DecompressionStream' in window)){
+    fail('Browser update needed','Open Night Drive in a recent version of Chrome, Safari, Firefox or Edge.')
+    return
+  }
+  progress(0)
+  try{
+    await Promise.all(bundles.map(download))
+    const code=document.createElement('script')
+    code.src=app
+    code.onerror=()=>fail('Drive interrupted','Reload to try again.')
+    code.onload=()=>{
+      el.style.setProperty('--loaded','1')
+      delete globalThis.__nightAssets
+    }
+    document.body.append(code)
+  }catch{
+    fail('Download interrupted','Check the connection and reload to try again.')
+  }
+})([{"name":"model-16a0f3adc67fce.bin","gz":true,"size":2815902,"table":[[0,9743404,"application/octet-stream",1]]},{"name":"model-ecd7ee4abc2f56.bin","gz":true,"size":461970,"table":[[1,1426876,"application/octet-stream",1]]},{"name":"model-c6e9d7278ed2af.bin","gz":true,"size":315946,"table":[[4,900408,"application/octet-stream",1]]},{"name":"sound-8c0de587a2de82.bin","gz":true,"size":3899204,"table":[[5,1536044,"audio/wave",0],[6,293972,"audio/mpeg",0],[7,413016,"audio/mpeg",0],[8,229567,"audio/mpeg",0],[9,354729,"audio/mpeg",0],[10,486828,"audio/mpeg",0],[11,13843,"audio/mpeg",0],[12,27206,"audio/mpeg",0],[13,16980,"audio/mpeg",0],[14,11080,"audio/mpeg",0],[15,29269,"audio/mpeg",0],[16,139931,"audio/mpeg",0],[17,108606,"audio/mpeg",0],[18,16831,"audio/mpeg",0],[19,18871,"audio/mpeg",0],[20,8408,"audio/mpeg",0],[21,3948,"audio/mpeg",0],[22,11074,"audio/mpeg",0],[23,11519,"audio/mpeg",0],[24,8075,"audio/mpeg",0],[25,20988,"audio/mpeg",0],[26,22761,"audio/mpeg",0],[27,16119,"audio/mpeg",0],[28,10109,"audio/mpeg",0],[29,27341,"audio/mpeg",0],[30,5886,"audio/mpeg",0],[31,6199,"audio/mpeg",0],[32,2261,"audio/mpeg",0],[33,16605,"audio/mpeg",0],[34,31720,"audio/mpeg",0],[35,33441,"audio/mpeg",0],[36,29247,"audio/mpeg",0],[37,40016,"audio/mpeg",0]]},{"name":"trim-c6ebabfb953224.bin","gz":false,"size":2050305,"table":[[2,1033319,"image/jpeg",0],[3,1016986,"image/jpeg",0]]}],9543327,'./drive-9d84b957f59cd4.js')
+</script>
+</body>
+</html>
