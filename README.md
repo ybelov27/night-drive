@@ -1,6 +1,6 @@
 # Night Drive
 
-[Drive the forest highway](https://ybelov27.github.io/night-drive/)
+[Drive the forest highway](https://ybelov27.github.io/night-drive/) · [Launch the installed Mac edition](https://ybelov27.github.io/night-drive/unreal.html)
 
 Start on the shoulder. Click **Start engine** or press **Enter** to watch all four needles sweep. Use **W** to accelerate and **A** to steer left from the shoulder. Press **G** to watch a drive. Hold **Shift** to focus on the windshield. Use **WASD** or **arrow keys** to take over, **C** to change your seat, **Z** to inspect the instruments and **?** to see all controls. Change weather and lighting with **N**. Open **M** to play your own music. Selected audio stays in your browser.
 
