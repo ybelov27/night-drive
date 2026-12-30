@@ -40,7 +40,7 @@ The following recordings and Foley were released under [CC0 1.0 Universal](https
 
 The wheel and dashboard combine custom geometry with measured surface detail. [Leather Red 02 by Rob Tuytel](https://polyhaven.com/a/leather_red_02) is distributed by Poly Haven under [CC0](https://polyhaven.com/license). The game includes the original 1K OpenGL normal and packed occlusion, roughness and metalness maps from that asset. It uses its own dark leather colors.
 
-The shader blends three projections of each map in the local frame of each part. The grain follows the rim when you steer. The rim has a polished band at each grip, the center pad has a more pronounced grain and the dashboard has a rougher finish. Buttons, aluminum, clear enamel, carbon weave and the headliner have separate responses to light. The procedural textures on the other surfaces are generated locally.
+The dashboard blends three projections in each part’s local frame. The steering wheel has a separate continuous unwrap. Two grain scales and a clear coat follow the leather as it turns. The rim has a polished band at each grip, the center pad has a more pronounced grain and the dashboard has a rougher finish. Buttons, aluminum, clear enamel, carbon weave and the headliner have separate responses to light. The procedural textures on the other surfaces are generated locally.
 
 
 The MIT License

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#06090e">
 <meta name="referrer" content="no-referrer">
-<link rel="preload" as="script" href="./drive-9d84b957f59cd4.js">
+<link rel="preload" as="script" href="./drive-988d4cd873ef4e.js">
 <meta name="description" content="A first-person night drive beside the Hudson. Change the weather or drop in your own music.">
 <title>Night Drive · M3</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1118'/%3E%3Cpath d='M6 25Q2 8 16 8t10 17' fill='none' stroke='%23e8ded3' stroke-width='2'/%3E%3Cpath d='M16 21l7-10' stroke='%23ff6047' stroke-width='3'/%3E%3C/svg%3E">
@@ -117,9 +117,9 @@ input[type=range]::-moz-range-thumb{background:white;border:none;border-radius:5
 #credit p{margin:0 0 10px}
 #credit a{color:#fcf7f2;text-decoration-color:#fff6;text-underline-offset:2px}
 #frames{font-variant-numeric:tabular-nums;font-size:11px;position:absolute;left:var(--gutter);top:var(--top);color:#e5e5e6;letter-spacing:.07em;text-shadow:0 0 5px #000b}
-#touch{display:none;bottom:calc(17px + env(safe-area-inset-bottom));left:max(20px,env(safe-area-inset-left));right:max(20px,env(safe-area-inset-right));justify-content:space-between;position:absolute;touch-action:none}
+#interface #touch{pointer-events:none}#touch{display:none;bottom:calc(17px + env(safe-area-inset-bottom));left:max(20px,env(safe-area-inset-left));right:max(20px,env(safe-area-inset-right));justify-content:space-between;position:absolute;touch-action:none}
 #touch>div{display:flex;gap:10px}
-#touch button{touch-action:none;display:grid;place-items:center;width:clamp(48px,8vw,76px);height:clamp(55px,9vw,76px);border-radius:18px;border:1px solid #ffffff38;background:#10121847;color:#f7f7f7}
+#touch button{pointer-events:auto;touch-action:none;display:grid;place-items:center;width:clamp(48px,8vw,76px);height:clamp(55px,9vw,76px);border-radius:18px;border:1px solid #ffffff38;background:#10121847;color:#f7f7f7}
 #touch button.down{background:#fff4}
 #touch svg{height:27px;width:27px}
 #overlay{position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent 70%,#06070a28);opacity:0;transition:opacity .25s}
@@ -136,7 +136,7 @@ input[type=range]::-moz-range-thumb{background:white;border:none;border-radius:5
 #start.error small{max-width:34em}
 #start.done{opacity:0}
 @keyframes pulse{to{transform:translateX(150%)}}
-@media(pointer:coarse){#touch{display:flex}#readout{bottom:calc(112px + env(safe-area-inset-bottom));font-size:43px}#tools .icon{width:39px;height:39px}}
+@media(pointer:coarse){#interface #touch{display:flex}#readout{bottom:calc(112px + env(safe-area-inset-bottom));font-size:43px}#tools .icon{width:39px;height:39px}}
 @media(max-width:660px){:root{--top:16px;--gutter:16px}#tools{gap:0;justify-content:space-between}#tools .icon{width:clamp(33px,10vw,39px)}#tools .icon svg{width:19px}#sheet{max-height:calc(100dvh - 94px - env(safe-area-inset-top))}#notice{bottom:20%;font-size:11px;width:max-content}#frames{top:69px}#readout{font-size:42px}}
 @media(max-height:545px){:root{--top:9px;--gutter:17px}#sheet{padding:13px 16px;max-height:calc(100dvh - 74px);top:55px}#readout{bottom:16px;font-size:39px}#notice{bottom:26%}}
 @media(max-height:545px) and (pointer:coarse){#readout{bottom:14px;left:50%;transform:translateX(-50%);font-size:35px}#touch{bottom:13px}#tools .icon{width:37px;height:36px}}
@@ -144,7 +144,7 @@ input[type=range]::-moz-range-thumb{background:white;border:none;border-radius:5
 @media(max-height:545px) and (pointer:coarse){#sheet{max-height:calc(100dvh - 149px - env(safe-area-inset-bottom))}#touch{bottom:max(13px,env(safe-area-inset-bottom))}#readout{bottom:max(18px,env(safe-area-inset-bottom))}}
 @media(pointer:coarse) and (max-width:540px) and (min-height:546px){#sheet{max-height:calc(100dvh - 237px - env(safe-area-inset-bottom) - env(safe-area-inset-top))}}
 @media(min-width:700px) and (min-height:546px) and (pointer:fine){
- #tools{top:auto;bottom:calc(5.1vh - 6px);background:linear-gradient(120deg,#15171b59,#070a0d77);border:1px solid #fff1;gap:1px;padding:4px 6px;backdrop-filter:blur(14px);border-radius:15px}
+ #tools{top:auto;bottom:calc(5.1vh - 6px);background:linear-gradient(120deg,#15171b24,#070a0d43);border:1px solid #ffffff0e;gap:3px;padding:4px 7px;backdrop-filter:blur(7px);border-radius:14px}
  #tools [data-label]::after{top:auto;bottom:calc(100% + 14px)}
  #tools .icon{height:clamp(34px,2.75vw,49px);width:clamp(37px,2.91vw,52px)}
  #tracks,#max{margin-left:11px}
@@ -154,6 +154,13 @@ input[type=range]::-moz-range-thumb{background:white;border:none;border-radius:5
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 
 #interface.instruments{visibility:hidden}
+#ignition{position:absolute;left:max(var(--gutter),env(safe-area-inset-left));bottom:max(5.1vh,env(safe-area-inset-bottom));display:flex;align-items:center;gap:.72rem;background:linear-gradient(115deg,#1b1c20bf,#1012169c);border:1px solid #ffffff29;box-shadow:0 5px 24px #0005;backdrop-filter:blur(14px);border-radius:40px;padding:13px 17px;color:#fff;font-size:14px;letter-spacing:.01em;font-weight:500}
+#ignition:hover{border-color:#ffffff65;background:#232628dc}
+#ignition svg{color:#ff795b;filter:drop-shadow(0 0 6px #ff51316b)}
+#ignition kbd{font:11px system-ui,sans-serif;border:1px solid #ffffff3b;border-radius:5px;color:#f2f2f2ba;padding:2px 5px;margin-left:3px}
+#interface:is(.paused,.instruments,.hide) #ignition,#tools.busy~#ignition{visibility:hidden;pointer-events:none}
+@media(pointer:coarse){#ignition{bottom:calc(122px + env(safe-area-inset-bottom))}#ignition kbd{display:none}}
+@media(max-height:545px){#ignition{bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font-size:12px;padding:10px 13px}}
 
 #start:not(.error){background:radial-gradient(ellipse at 45% 45%,#20252c,#080a0e 75%)}
 #start:not(.error) span{font-size:clamp(16px,1.22vw,25px);font-weight:470;letter-spacing:.26em;padding-left:.26em}
@@ -286,7 +293,7 @@ function meshFilter(bytes,reverse){
   }catch{
     fail('Download interrupted','Check the connection and reload to try again.')
   }
-})([{"name":"model-16a0f3adc67fce.bin","gz":true,"size":2815902,"table":[[0,9743404,"application/octet-stream",1]]},{"name":"model-ecd7ee4abc2f56.bin","gz":true,"size":461970,"table":[[1,1426876,"application/octet-stream",1]]},{"name":"model-c6e9d7278ed2af.bin","gz":true,"size":315946,"table":[[4,900408,"application/octet-stream",1]]},{"name":"sound-8c0de587a2de82.bin","gz":true,"size":3899204,"table":[[5,1536044,"audio/wave",0],[6,293972,"audio/mpeg",0],[7,413016,"audio/mpeg",0],[8,229567,"audio/mpeg",0],[9,354729,"audio/mpeg",0],[10,486828,"audio/mpeg",0],[11,13843,"audio/mpeg",0],[12,27206,"audio/mpeg",0],[13,16980,"audio/mpeg",0],[14,11080,"audio/mpeg",0],[15,29269,"audio/mpeg",0],[16,139931,"audio/mpeg",0],[17,108606,"audio/mpeg",0],[18,16831,"audio/mpeg",0],[19,18871,"audio/mpeg",0],[20,8408,"audio/mpeg",0],[21,3948,"audio/mpeg",0],[22,11074,"audio/mpeg",0],[23,11519,"audio/mpeg",0],[24,8075,"audio/mpeg",0],[25,20988,"audio/mpeg",0],[26,22761,"audio/mpeg",0],[27,16119,"audio/mpeg",0],[28,10109,"audio/mpeg",0],[29,27341,"audio/mpeg",0],[30,5886,"audio/mpeg",0],[31,6199,"audio/mpeg",0],[32,2261,"audio/mpeg",0],[33,16605,"audio/mpeg",0],[34,31720,"audio/mpeg",0],[35,33441,"audio/mpeg",0],[36,29247,"audio/mpeg",0],[37,40016,"audio/mpeg",0]]},{"name":"trim-c6ebabfb953224.bin","gz":false,"size":2050305,"table":[[2,1033319,"image/jpeg",0],[3,1016986,"image/jpeg",0]]}],9543327,'./drive-9d84b957f59cd4.js')
+})([{"name":"model-92d6fcbe94d6ea.bin","gz":true,"size":3070568,"table":[[0,10823640,"application/octet-stream",1]]},{"name":"model-edc8d41aa722fc.bin","gz":true,"size":492253,"table":[[1,1592180,"application/octet-stream",1]]},{"name":"model-c6e9d7278ed2af.bin","gz":true,"size":315946,"table":[[4,900408,"application/octet-stream",1]]},{"name":"sound-8c0de587a2de82.bin","gz":true,"size":3899204,"table":[[5,1536044,"audio/wave",0],[6,293972,"audio/mpeg",0],[7,413016,"audio/mpeg",0],[8,229567,"audio/mpeg",0],[9,354729,"audio/mpeg",0],[10,486828,"audio/mpeg",0],[11,13843,"audio/mpeg",0],[12,27206,"audio/mpeg",0],[13,16980,"audio/mpeg",0],[14,11080,"audio/mpeg",0],[15,29269,"audio/mpeg",0],[16,139931,"audio/mpeg",0],[17,108606,"audio/mpeg",0],[18,16831,"audio/mpeg",0],[19,18871,"audio/mpeg",0],[20,8408,"audio/mpeg",0],[21,3948,"audio/mpeg",0],[22,11074,"audio/mpeg",0],[23,11519,"audio/mpeg",0],[24,8075,"audio/mpeg",0],[25,20988,"audio/mpeg",0],[26,22761,"audio/mpeg",0],[27,16119,"audio/mpeg",0],[28,10109,"audio/mpeg",0],[29,27341,"audio/mpeg",0],[30,5886,"audio/mpeg",0],[31,6199,"audio/mpeg",0],[32,2261,"audio/mpeg",0],[33,16605,"audio/mpeg",0],[34,31720,"audio/mpeg",0],[35,33441,"audio/mpeg",0],[36,29247,"audio/mpeg",0],[37,40016,"audio/mpeg",0]]},{"name":"trim-c6ebabfb953224.bin","gz":false,"size":2050305,"table":[[2,1033319,"image/jpeg",0],[3,1016986,"image/jpeg",0]]}],9828276,'./drive-988d4cd873ef4e.js')
 </script>
 </body>
 </html>
