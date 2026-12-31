@@ -4,6 +4,8 @@
 
 Start on the shoulder. Click **Start engine** or press **Enter** to watch all four needles sweep. Use **W** to accelerate and **A** to steer left from the shoulder. Press **G** to watch a drive. Hold **Shift** to focus on the windshield. Use **WASD** or **arrow keys** to take over, **C** to change your seat, **Z** to inspect the instruments and **?** to see all controls. Change weather and lighting with **N**. Open **M** to play your own music. Selected audio stays in your browser.
 
+Under **Settings → Car** choose **Paddles** or **Stick**. Press **Q** to shift down and **E** to shift up. Both wait for the hand to reach the control. Use **1** for Drive, **2** for Sport and **3** for Manual. The same menu switches emergency braking, traction control and anti-lock braking independently.
+
 **Forest exits.** Bear Creek opens on the right about 340 m from the starting shoulder. Slow to around 70 km/h in dry conditions, follow the dashed edge into the fork, then check the mirror and merge left at the far end. Black Rock Run and Hemlock Trail are longer, winding detours. All three are free of through traffic. Stay on the highway to skip them.
 
 In **Clean run**, cross all 11 sectors without contact. The timer starts after the shoulder. Each new sector gives you a fresh attempt and the browser saves clean personal bests. For an untimed drive, choose **Settings → Car → Free drive**. On phones, slide between the arrows to steer and slide up the pedals to ease off.
