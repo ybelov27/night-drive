@@ -18,6 +18,12 @@ Select **Performance tune** with **6**. In both engine setups, a broad intake re
 
 With the tune on, the compressor model uses engine speed, pedal travel and throttle to build boost. The compressor whistle follows shaft speed. Closing the throttle under load releases pressure through a broader rush of air. A loaded upshift vents only part of the charge, so the compressor stays audible through the clutch handover. A rev-matching blip alone cannot spool it. High-load releases can produce a delayed exhaust crack. Sport can add a second, quieter pulse. These turbo and exhaust effects are synthesized in the browser and layered over the credited recordings. Turning off the tune restores the naturally aspirated mix.
 
+### Browser warnings and manual shifts
+
+A fault lights the engine warning and plays the recorded BMW gong once, 176 ms after the lamp comes on. The pause leaves room for the impact. The browser mix raises this warning by about 3 dB. Automatic emergency braking plays three shorter, higher-pitched attacks from the same recording, 150 ms apart. The burst follows the start of braking and finishes even if the brake releases early. Turning off the ignition silences it. Both warnings follow the instrument panel as the driver looks around. The BMW recording below does not identify the original warning or model. The game uses its own AEB cadence.
+
+At the console lever’s detent, the browser layers the switch recording with a short excerpt from the recorded Elise linkage. The lighter click 105 ms later follows the spring return. A successful gear change can then add its own transmission sound. The paddle switches keep their individual left and right positions.
+
 ### Level checks
 
 Run `node tools/sfx-engine.mjs` for a 13-second stereo cockpit sample at `artifacts/sfx/engine/cockpit.wav` using the live browser mixer. It cranks, idles, accelerates in Drive, selects Sport during the pull, shifts once, lifts and shuts off. The demo uses a scripted RPM sweep with no wind or music.
