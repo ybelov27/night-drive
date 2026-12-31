@@ -4,4 +4,6 @@
 
 Start on the shoulder. Click **Start engine** or press **Enter** to watch all four needles sweep. Use **W** to accelerate and **A** to steer left from the shoulder. Press **G** to watch a drive. Hold **Shift** to focus on the windshield. Use **WASD** or **arrow keys** to take over, **C** to change your seat, **Z** to inspect the instruments and **?** to see all controls. Change weather and lighting with **N**. Open **M** to play your own music. Selected audio stays in your browser.
 
+In **Clean run**, cross all 11 sectors without contact. The timer starts after the shoulder. Each new sector gives you a fresh attempt and the browser saves clean personal bests. For an untimed drive, choose **Settings → Car → Free drive**. On phones, slide between the arrows to steer and slide up the pedals to ease off.
+
 A fictional drive through the Hudson Highlands or [along the waterfront](https://ybelov27.github.io/night-drive/?route=city) with a hand-built E92 cockpit. This repository contains the browser build and [recording, material and library credits](CREDITS.md). Independent project with no affiliation to BMW.

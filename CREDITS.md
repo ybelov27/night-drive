@@ -6,17 +6,23 @@
 
 ### Cockpit mix
 
-[Web Audio](../src/sfx.ts) and the [native mixer](../Unreal/Source/NightDrive/Private/HudsonAudio.cpp) advance the pull and overrun recordings together. The offline preparation limits the loudest steady harmonic against the rest of each recording, then a narrow filter follows the fourth crank order during playback. This keeps the firing pulses audible while reducing their steady whistle. A low-pass copy of the 3,360 RPM take runs at half the normal rate to reinforce the lower bank pulses. Both layers share the tachometer clock.
+Web Audio and the native mixer advance the pull and overrun recordings together. The offline preparation limits the loudest steady harmonic against the rest of each recording, then a narrow filter follows the fourth crank order during playback. This keeps the firing pulses audible while reducing their steady whistle. A low-pass copy of the 3,360 RPM take runs at half the normal rate to reinforce the lower bank pulses. Both layers share the tachometer clock.
 
 A second 3.7-second sample holds two independent mono sources. The left channel carries impact-rich BMW 320 idle noise, using the settled part of the starter recording. The right blends short sections of BMW M3 and GranTurismo launches. Both have narrow engine tones removed before overlap mixing. The valve-cover rattle is strongest as the starter catches, at idle and when lifting off. The airbox breath swells when opening the throttle. Their independent playback speeds vary with RPM, so holding a steady rev does not repeat the same mechanical detail on every two-second engine loop. These layers approximate an E92 cockpit using the credited recordings. They are not isolated microphone tracks from an S65.
 
 A pressure envelope fills over 58 ms and decays over 145 ms. The difference between throttle demand and this envelope brings out intake noise on a sudden press and exhaust on release. The 104 ms upshift reduces intake torque, keeps the exhaust audible and briefly reloads the intake as the clutch engages. The side glass returns two short, unequal reflections that fade as the window opens. These effects run on the vehicle bus. Music keeps its independent volume and processing.
 
+### Browser performance tune
+
+Select **Performance tune** with **6**. In both engine setups, a broad intake resonance shifts with the throttle. A quick press briefly brings out the V8 intake. The sustained pull has softer high frequencies.
+
+With the tune on, the compressor model uses engine speed, pedal travel and throttle to build boost. The compressor whistle follows shaft speed. Closing the throttle under load releases pressure through a broader rush of air. A loaded upshift vents only part of the charge, so the compressor stays audible through the clutch handover. A rev-matching blip alone cannot spool it. High-load releases can produce a delayed exhaust crack. Sport can add a second, quieter pulse. These turbo and exhaust effects are synthesized in the browser and layered over the credited recordings. Turning off the tune restores the naturally aspirated mix.
+
 ### Level checks
 
-Run `node tools/sfx-engine.mjs` for a 13-second stereo cockpit sample at `artifacts/sfx/engine/cockpit.wav` using the live browser mixer. It cranks, idles, accelerates, shifts once, lifts and shuts off. The demo uses a scripted RPM sweep with no wind or music.
+Run `node tools/sfx-engine.mjs` for a 13-second stereo cockpit sample at `artifacts/sfx/engine/cockpit.wav` using the live browser mixer. It cranks, idles, accelerates in Drive, selects Sport during the pull, shifts once, lifts and shuts off. The demo uses a scripted RPM sweep with no wind or music.
 
-Run `node tools/sfx-audit.mjs` to render isolated effects in an offline audio context at 44.1 and 48 kHz. The standalone [native checks](../tools/verify-audio.cpp) run at 48 kHz using the cooked bank. Both hold 3,360 RPM and measure the energy at 112 and 224 Hz, compare idle, loaded acceleration, torque cut, pickup and overrun, measure the rattle and airbox response, then check output headroom and silence after shutoff. This measures digital output. Speaker and headphone balance still need a listening check.
+Run `node tools/sfx-audit.mjs` to render isolated effects in an offline audio context at 44.1 and 48 kHz. The browser audit also isolates compressor, bypass and exhaust channels in Drive and Sport, then verifies they fall silent in stock mode. The standalone native checks run at 48 kHz using the cooked bank. Both hold 3,360 RPM and measure the energy at 112 and 224 Hz, compare idle, loaded acceleration, torque cut, pickup and overrun, measure the rattle and airbox response, then check output headroom and silence after shutoff. This measures digital output. Speaker and headphone balance still need a listening check.
 
 ### Native buffering
 
