@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#06090e">
 <meta name="referrer" content="no-referrer">
-<link rel="preload" as="script" href="./drive-1066a13e59e568.js">
+<link rel="preload" as="script" href="./drive-9b24756ef66bc6.js">
 <meta name="night-drive-mac" content="unreal.html">
 <meta name="description" content="A first-person night drive beside the Hudson. Change the weather or drop in your own music.">
 <title>Night Drive · M3</title>
@@ -45,7 +45,7 @@ svg{display:block;flex-shrink:0}
 #rev{position:relative;height:clamp(3px,.082em,7px);margin-top:.19em;transform:skewX(-23deg);mask-image:repeating-linear-gradient(90deg,#000 0 3.68%,transparent 3.68% 4.7619%);-webkit-mask-image:repeating-linear-gradient(90deg,#000 0 3.68%,transparent 3.68% 4.7619%);background:linear-gradient(90deg,#f6f7fa45 0% 76%,#ffc06e99 76% 90%,#f05247c2 90%)}
 #needle{position:absolute;inset:0;background:#f9f8f5;transform:scaleX(.31);transform-origin:left}
 #slip{position:absolute;top:calc(100% + .79em);font-size:.197em;letter-spacing:.14em;font-weight:550;color:#ffb262;text-transform:uppercase}
-.gearbox.seg{display:grid;grid-template-columns:.75fr 1.1fr 1.1fr 1.32fr .75fr;max-width:250px}
+.gearbox.seg{display:grid;grid-template-columns:44px 1fr 1fr 1.15fr 44px;margin-top:6px}
 .gearbox.seg button{padding-inline:1px;min-width:0}
 .gearbox.seg button:first-child,.gearbox.seg button:last-child{font-size:17px;line-height:1}
 #notice{position:absolute;left:50%;bottom:7.2%;text-align:center;transform:translateX(-50%);z-index:20;background:#0f1115d4;border-radius:30px;border:1px solid #ffffff1a;padding:10px 16px;max-width:80vw;text-shadow:0 1px 4px #0007;font-size:12px;font-weight:475;letter-spacing:.012em;backdrop-filter:blur(25px);opacity:0;transition:opacity .18s}
@@ -224,6 +224,43 @@ input[type=range]::-moz-range-thumb{background:white;border:none;border-radius:5
   .pick-sound{min-height:40px}
 }
 
+
+/* Leave the glass clear and keep the selected transmission visible on the roof line. */
+#shifter{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 8px;margin-right:6px;color:#fffc;font-size:clamp(12px,.9vw,17px);font-weight:510;filter:drop-shadow(0 1px 3px #000c);border-radius:9px}
+#shifter[aria-expanded=true]{background:#ffffff17;color:#fff}
+@media(hover:hover){#shifter:hover{background:#ffffff17;color:#fff}}
+#shift-type{min-width:3.7em}
+#drive-mode{font-weight:650;font-variant-numeric:tabular-nums;min-width:1.6em;color:#ffc097}
+#shifter svg{width:1.08em;height:1.08em;transition:transform .17s}
+#shifter[aria-expanded=true] svg{transform:rotate(180deg)}
+#sheet[data-tab=shift]{width:min(calc(100vw - 30px),316px)}
+#sheet[data-tab=shift] header{margin-bottom:9px}
+.shift-type button{display:flex;align-items:center;justify-content:center;gap:8px;color:#ddd}
+.shift-type button.on{background:#ff987725;box-shadow:inset 0 0 0 1px #ffaf8559}
+.shift-type svg{width:20px;height:20px}
+.shift-type button.on svg{color:#ffc097}
+.gearbox+.hint{margin-top:14px;text-align:center}
+@media(pointer:coarse){
+  .shift-type button,.gearbox button{min-height:44px}
+  #sheet[data-tab=shift] .icon{height:39px;width:39px}
+  #sheet[data-tab=shift] .hint{margin-top:9px}
+}
+@media(max-width:735px),(max-height:545px){
+  #shifter{padding-inline:5px;margin-right:1px;gap:4px;min-height:38px}
+  #sheet[data-tab=shift] header{margin-bottom:4px}
+}
+@media(max-width:386px){
+  #tools .icon{width:calc((100% - 99px)/6)}
+}
+@media(max-width:359px){
+  #tools .icon{width:calc((100% - 90px)/6)}
+  #shifter{padding:0;gap:3px;font-size:11px}
+}
+@media(max-height:356px) and (pointer:coarse){
+  #sheet[data-tab=shift]{padding-block:8px}
+  #sheet[data-tab=shift] .hint{display:none}
+}
+
 #interface #touch {
   display:none;
   position:absolute;
@@ -316,6 +353,31 @@ input[type=range]::-moz-range-thumb{background:white;border:none;border-radius:5
   #interface #touch {bottom:max(13px,env(safe-area-inset-bottom))}
   #steeringPad {width:clamp(138px,30vw,196px)}
   #pedalPad button {width:clamp(52px,10.5vw,72px)}
+}
+
+#shiftPad {
+  display:flex;
+  gap:10px;
+  position:absolute;
+  left:0;
+  bottom:calc(100% + 9px);
+}
+#shiftPad button {
+  width:53px;
+  height:46px;
+  background:#1016209c;
+  box-shadow:inset 0 0 0 1px #fff4,0 2px 6px #0002;
+  font-size:23px;
+  border-radius:16px;
+}
+#shiftPad button:active {background:#ffab7c4a}
+#tools.busy~#touch #shiftPad,#interface.paused #touch #shiftPad {display:none}
+/* Reserve room for the corner tachometer when the HUD is disabled. */
+@media (min-height:546px) {
+  #readout:not(.projected)~#touch #shiftPad {left:auto;right:0}
+}
+@media (max-height:545px) and (min-width:540px) {
+  #readout.projected~#touch #shiftPad {left:50%;bottom:8px;transform:translateX(-50%)}
 }
 
 #start:not(.error){background:radial-gradient(ellipse at 45% 45%,#20252c,#080a0e 75%)}
@@ -449,7 +511,7 @@ function meshFilter(bytes,reverse){
   }catch{
     fail('Download interrupted','Check the connection and reload to try again.')
   }
-})([{"name":"model-eca3007aea267a.bin","gz":true,"size":3891141,"table":[[0,13569164,"application/octet-stream",1]]},{"name":"model-edc8d41aa722fc.bin","gz":true,"size":492253,"table":[[1,1592180,"application/octet-stream",1]]},{"name":"model-afb8b18c4df4c9.bin","gz":true,"size":641904,"table":[[8,2347696,"application/octet-stream",1]]},{"name":"sound-f0efc7d2dff5ed.bin","gz":true,"size":4239432,"table":[[9,1536044,"audio/wave",0],[10,355244,"audio/wave",0],[11,293972,"audio/mpeg",0],[12,413016,"audio/mpeg",0],[13,229567,"audio/mpeg",0],[14,354729,"audio/mpeg",0],[15,486828,"audio/mpeg",0],[16,13843,"audio/mpeg",0],[17,27206,"audio/mpeg",0],[18,16980,"audio/mpeg",0],[19,11080,"audio/mpeg",0],[20,29269,"audio/mpeg",0],[21,139931,"audio/mpeg",0],[22,108606,"audio/mpeg",0],[23,16831,"audio/mpeg",0],[24,18871,"audio/mpeg",0],[25,8408,"audio/mpeg",0],[26,3948,"audio/mpeg",0],[27,11074,"audio/mpeg",0],[28,11519,"audio/mpeg",0],[29,8075,"audio/mpeg",0],[30,20988,"audio/mpeg",0],[31,22761,"audio/mpeg",0],[32,16119,"audio/mpeg",0],[33,10109,"audio/mpeg",0],[34,27341,"audio/mpeg",0],[35,5886,"audio/mpeg",0],[36,6199,"audio/mpeg",0],[37,2261,"audio/mpeg",0],[38,16605,"audio/mpeg",0],[39,8081,"audio/mpeg",0],[40,31720,"audio/mpeg",0],[41,33441,"audio/mpeg",0],[42,29247,"audio/mpeg",0],[43,40016,"audio/mpeg",0]]},{"name":"trim-f2183aee5b4d79.bin","gz":false,"size":4588840,"table":[[2,1033319,"image/jpeg",0],[3,1016986,"image/jpeg",0],[4,859756,"image/jpeg",0],[5,210785,"image/jpeg",0],[6,635143,"image/jpeg",0],[7,832851,"image/jpeg",0]]}],13853570,'./drive-1066a13e59e568.js')
+})([{"name":"model-eca3007aea267a.bin","gz":true,"size":3891141,"table":[[0,13569164,"application/octet-stream",1]]},{"name":"model-edc8d41aa722fc.bin","gz":true,"size":492253,"table":[[1,1592180,"application/octet-stream",1]]},{"name":"model-afb8b18c4df4c9.bin","gz":true,"size":641904,"table":[[8,2347696,"application/octet-stream",1]]},{"name":"sound-f0efc7d2dff5ed.bin","gz":true,"size":4239432,"table":[[9,1536044,"audio/wave",0],[10,355244,"audio/wave",0],[11,293972,"audio/mpeg",0],[12,413016,"audio/mpeg",0],[13,229567,"audio/mpeg",0],[14,354729,"audio/mpeg",0],[15,486828,"audio/mpeg",0],[16,13843,"audio/mpeg",0],[17,27206,"audio/mpeg",0],[18,16980,"audio/mpeg",0],[19,11080,"audio/mpeg",0],[20,29269,"audio/mpeg",0],[21,139931,"audio/mpeg",0],[22,108606,"audio/mpeg",0],[23,16831,"audio/mpeg",0],[24,18871,"audio/mpeg",0],[25,8408,"audio/mpeg",0],[26,3948,"audio/mpeg",0],[27,11074,"audio/mpeg",0],[28,11519,"audio/mpeg",0],[29,8075,"audio/mpeg",0],[30,20988,"audio/mpeg",0],[31,22761,"audio/mpeg",0],[32,16119,"audio/mpeg",0],[33,10109,"audio/mpeg",0],[34,27341,"audio/mpeg",0],[35,5886,"audio/mpeg",0],[36,6199,"audio/mpeg",0],[37,2261,"audio/mpeg",0],[38,16605,"audio/mpeg",0],[39,8081,"audio/mpeg",0],[40,31720,"audio/mpeg",0],[41,33441,"audio/mpeg",0],[42,29247,"audio/mpeg",0],[43,40016,"audio/mpeg",0]]},{"name":"trim-f2183aee5b4d79.bin","gz":false,"size":4588840,"table":[[2,1033319,"image/jpeg",0],[3,1016986,"image/jpeg",0],[4,859756,"image/jpeg",0],[5,210785,"image/jpeg",0],[6,635143,"image/jpeg",0],[7,832851,"image/jpeg",0]]}],13853570,'./drive-9b24756ef66bc6.js')
 </script>
 </body>
 </html>
