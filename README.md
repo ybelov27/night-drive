@@ -6,7 +6,7 @@ Start on the shoulder. Click **Start engine** or press **Enter** to watch all fo
 
 Tap the shifter in the top bar or press **T** to switch between **Paddles** and the sequential **Stick**. Your browser remembers the choice. Press **Q** to shift down and **E** to shift up. Both wait for the hand to reach the control. Use **1** for Drive, **2** for Sport and **3** for Manual. On touchscreens, Manual adds − and + beside the steering controls. Under **Settings → Car**, switch emergency braking, traction control and anti-lock braking independently.
 
-Drive short-shifts and keeps revs below 5,400 rpm. Sport holds a lower gear and revs to 8,310 rpm under full power. Emergency braking shows a red vehicle with braking marks above the projected speed.
+At full throttle, Drive shifts near 5,500 rpm and Sport near 8,050 rpm. Both shift earlier with a lighter foot. Emergency braking considers how quickly the car ahead is slowing. A red vehicle with braking marks appears above the projected speed when it intervenes.
 
 In **Settings → Car → Startup & warnings**, choose your own welcome music and alerts. Clips stay in your browser, separate from stereo tracks.
 
