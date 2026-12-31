@@ -107,12 +107,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
-
-## Port Imperial and the George Washington Bridge
-
-
-- Road and points of interest © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The route and landmark data here are available under that license. [OSRM route query](https://router.project-osrm.org/route/v1/driving/-74.011452,40.776538;-74.000432,40.788582;-73.970908,40.835937;-73.944159,40.849932?overview=full&geometries=geojson&steps=true&annotations=nodes,distance) uses via points on River Road to keep the route on the waterfront. [Overpass](https://overpass-api.de/) supplied named roads, POI centers and bridge supports, including [NJ tower](https://www.openstreetmap.org/way/741784699) and [NY tower](https://www.openstreetmap.org/way/741784700).
-- [Mapzen terrain on AWS](https://registry.opendata.aws/terrain-tiles/), Terrarium tiles at zoom 13. [3DEP data courtesy of the U.S. Geological Survey](https://github.com/tilezen/joerd/blob/master/docs/attribution.md).
-- [Port Authority of New York and New Jersey, George Washington Bridge Facts and Info](https://www.panynj.gov/bridges-tunnels/en/george-washington-bridge/facts-info.html), with [dimensions in page data](https://www.panynj.gov/content/bridges-tunnels/en/george-washington-bridge/facts-info.model.json).
-
-The road is a smoothed interpretation. Original 3D models use [the ferry panorama](https://commons.wikimedia.org/wiki/File:Port_Imperial_Weehawken_September_2021_panorama.jpg) and [the ferry entrance](https://commons.wikimedia.org/wiki/File:Weehawken_Port_Imperial_Ferry_Terminal_entrance.jpg) as visual references.
