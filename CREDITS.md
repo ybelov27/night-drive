@@ -20,7 +20,9 @@ With the tune on, the compressor model uses engine speed, pedal travel and throt
 
 ### Browser warnings and manual shifts
 
-A fault lights the engine warning and plays the recorded BMW gong once, 176 ms after the lamp comes on. The pause leaves room for the impact. The browser mix raises this warning by about 3 dB. Automatic emergency braking plays three shorter, higher-pitched attacks from the same recording, 150 ms apart. The burst follows the start of braking and finishes even if the brake releases early. Turning off the ignition silences it. Both warnings follow the instrument panel as the driver looks around. The BMW recording below does not identify the original warning or model. The game uses its own AEB cadence.
+In **Settings → Car → Startup & warnings**, choose a personal audio clip for each event. The browser stores it locally, separately from stereo tracks. Select the play button to preview, or × to remove the file and restore the default. Startup music plays once during a cold start, alongside the starter. The default is off. Each alert uses one complete recording at its original pitch. Clips can be up to 8 MB each, 30 seconds for startup or 10 seconds per warning.
+
+By default a fault lights the engine warning and plays the recorded BMW gong once, 176 ms after the lamp comes on. The pause leaves room for the impact. The browser mix raises this warning by about 3 dB. Automatic emergency braking plays three shorter, higher-pitched attacks from the same recording, 150 ms apart. The burst follows the start of braking and finishes even if the brake releases early. Turning off the ignition silences it. Both warnings follow the instrument panel as the driver looks around. The BMW recording below does not identify the original warning or model. The game uses its own AEB cadence.
 
 At the console lever’s detent, the browser layers the switch recording with a short excerpt from the recorded Elise linkage. The lighter click 105 ms later follows the spring return. A successful gear change can then add its own transmission sound. The paddle switches keep their individual left and right positions.
 
