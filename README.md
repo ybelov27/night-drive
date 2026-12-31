@@ -6,7 +6,9 @@ Start on the shoulder. Click **Start engine** or press **Enter** to watch all fo
 
 Tap the shifter in the top bar or press **T** to switch between **Paddles** and the sequential **Stick**. Your browser remembers the choice. Press **Q** to shift down and **E** to shift up. Both wait for the hand to reach the control. Use **1** for Drive, **2** for Sport and **3** for Manual. On touchscreens, Manual adds − and + beside the steering controls. Under **Settings → Car**, switch emergency braking, traction control and anti-lock braking independently.
 
-At full throttle, Drive shifts near 5,500 rpm and Sport near 8,050 rpm. Both shift earlier with a lighter foot. Emergency braking considers how quickly the car ahead is slowing. A red vehicle with braking marks appears above the projected speed when it intervenes.
+**Sport manual.** Select Sport, then select Manual or shift with the paddles or stick. The top bar shows S·M and your gear. Press **2** for Sport automatic or **1** for Drive. At full throttle, Drive shifts near 4,000 rpm and Sport near 8,000 rpm. Both shift earlier with a lighter foot.
+
+**Emergency braking.** Drive responds quickly to traffic in your path and checks for sustained overlap when moving between lanes. A red car appears above your speed, with braking marks that brighten as brake pressure rises. Both Sport modes disable AEB. Returning to Drive restores your saved setting.
 
 In **Settings → Car → Startup & warnings**, choose your own welcome music and alerts. Clips stay in your browser, separate from stereo tracks.
 
