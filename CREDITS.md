@@ -68,7 +68,7 @@ The following recordings and Foley were released under [CC0 1.0 Universal](https
 - [Plastic impact by simonjsounds](https://freesound.org/people/simonjsounds/sounds/260001/) and [Bucket of Junk Shake by ErikH2000](https://freesound.org/people/ErikH2000/sounds/213067/) provide the loose trim and hardware.
 - [Glass Shattering and Falling by 221Beimesche](https://freesound.org/people/221Beimesche/sounds/336425/) adds falling fragments during severe collisions.
 - [Metal pipe on concrete by RutgerMuller](https://freesound.org/people/RutgerMuller/sounds/104361/), [Scraping Stone by dslrguide](https://freesound.org/people/dslrguide/sounds/321488/) and [stone sliding on concrete by TRP](https://freesound.org/people/TRP/sounds/715671/) follow the speed and pressure against a barrier.
-- [Cars crossing a deep puddle by kyles](https://freesound.org/people/kyles/sounds/452178/) supplies the first splash and sustained spray. The spray follows water depth and the loss of contact beneath the tires.
+- [Cars crossing a deep puddle by kyles](https://freesound.org/people/kyles/sounds/452178/) supplies the first splash and sustained spray. The spray follows water depth and the loss of contact beneath the tires. A separate layer uses the existing rain recording for the patter of water landing on the glass. Its level and direction follow wheel impacts and spray from the car ahead.
 
 
 # Materials in the cockpit

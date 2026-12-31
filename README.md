@@ -4,11 +4,13 @@
 
 Start on the shoulder. Click **Start engine** or press **Enter** to watch all four needles sweep. Use **W** to accelerate and **A** to steer left from the shoulder. Press **G** to watch a drive. Hold **Shift** to focus on the windshield. Use **WASD** or **arrow keys** to take over, **C** to change your seat, **Z** to inspect the instruments and **?** to see all controls. Change weather and lighting with **N**. Open **M** to play your own music. Selected audio stays in your browser.
 
-Under **Settings → Car** choose **Paddles** or **Stick**. Press **Q** to shift down and **E** to shift up. Both wait for the hand to reach the control. Use **1** for Drive, **2** for Sport and **3** for Manual. The same menu switches emergency braking, traction control and anti-lock braking independently.
+Tap the shifter in the top bar or press **T** to switch between **Paddles** and the sequential **Stick**. Your browser remembers the choice. Press **Q** to shift down and **E** to shift up. Both wait for the hand to reach the control. Use **1** for Drive, **2** for Sport and **3** for Manual. On touchscreens, Manual adds − and + beside the steering controls. Under **Settings → Car**, switch emergency braking, traction control and anti-lock braking independently.
 
 Drive short-shifts and keeps revs below 5,400 rpm. Sport holds a lower gear and revs to 8,310 rpm under full power. Emergency braking shows a red vehicle with braking marks above the projected speed.
 
 In **Settings → Car → Startup & warnings**, choose your own welcome music and alerts. Clips stay in your browser, separate from stereo tracks.
+
+**Wet driving.** In rain, try the left lane just past the start. The splash follows the tires that hit water. Cars ahead can throw spray onto your windshield. Auto wipers respond to heavy hits. Press **V** to switch wiper modes.
 
 **Forest exits.** Bear Creek opens on the right about 340 m from the starting shoulder. Slow to around 70 km/h in dry conditions, follow the dashed edge into the fork, then check the mirror and merge left at the far end. Black Rock Run and Hemlock Trail are longer, winding detours. All three are free of through traffic. Stay on the highway to skip them.
 
