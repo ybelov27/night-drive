@@ -6,7 +6,11 @@ Click **Start engine** or press **Enter** to watch all four needles sweep. Use *
 
 **Rally.** Choose **Settings → Car → Route → Rally** for a forest stage with gravel tires, short gearing and eight timed sectors. Start in the center of the track. Look for orange jump flags, seven tabletop ramps and two pairs of rollers. Try the first of 19 crests about 206 m from the starting position. Cross it slowly, then try again near 60 km/h in Hood view. Watch the nose rise on takeoff and dip as the suspension compresses on landing. Clip a marker post and it tumbles, dropping any attached tape. Listen for loose gravel bouncing off the windshield.
 
-**Back to 9W.** Keep right through the marked covered bridges near 2.0, 7.0 or 12.1 km to reach the highway. Hold the centre or left to stay in the rally. Merge left on the Bear Creek ramp.
+**Back to 9W.** Watch for the 350 m countdown near 2.0, 7.0 and 12.1 km. Steer under the green 9W arrow on the right of the covered bridge. Hold that lane through the middle, then merge left on the Bear Creek ramp. To continue the stage, stay under the chequered flag. In the demo, steering takes back control.
+
+**Night driving.** Press **L** to switch between the wide dipped beams and the long-range high beams. Highway grit gradually collects on the glass. Press **I** for washer fluid and a cleaning sweep.
+
+**Spotify.** Press **M**, paste a playlist link and choose **Save**. **Open playlist in Spotify** pauses local tracks and opens Spotify separately. Start playback there and return to the game. Only the playlist link is saved in this browser.
 
 **Off the track.** You can steer past the marker posts on either side of the rally course. The grass slows you down. Watch for trees, rocks, timber stacks and bridge rails. If you stop against an obstacle, hold **S** to back away.
 
