@@ -22,7 +22,13 @@ With the tune on, the compressor model uses engine speed, pedal travel and throt
 
 In **Settings → Car → Startup & warnings**, choose a personal audio clip for each event. The browser stores it locally, separately from stereo tracks. Select the play button to preview, or × to remove the file and restore the default. Startup music plays once during a cold start, alongside the starter. The default is off. Each alert uses one complete recording at its original pitch. Clips can be up to 8 MB each, 30 seconds for startup or 10 seconds per warning.
 
-By default a fault lights the engine warning and plays the recorded BMW gong once, 176 ms after the lamp comes on. The pause leaves room for the impact. The browser mix raises this warning by about 3 dB. Automatic emergency braking plays three shorter, higher-pitched attacks from the same recording, 150 ms apart. The burst follows the start of braking and finishes even if the brake releases early. Turning off the ignition silences it. Both warnings follow the instrument panel as the driver looks around. The BMW recording below does not identify the original warning or model. The game uses its own AEB cadence.
+Above 5,200 RPM the browser gradually brings out the airbox and valve train. The normal limiter cuts the loaded engine recording while the exhaust keeps following the crank. The pull returns as the limiter releases. This fuel cut has no warning gong.
+
+A forced manual downshift can drive the crank above 8,400 RPM after clutch engagement. The browser plays the **Engine warning** clip once after 18 ms. A prompt upshift can save the engine and the clip finishes. If the engine seizes, the warning continues without restarting. The stock chime has about 14 dB more gain than the previous fault cue before limiting. The mix briefly lowers engine and road noise by 8.6 dB. Music stays at the selected level.
+
+Impact damage still leaves a 176 ms pause for the strike before the warning. The quieter middle of the stock chime gains up to 5 dB while its first peak stays unchanged. Both damage and mechanical overspeed use the selected local recording at its original pitch, or the BMW startup chime credited below when no recording is selected.
+
+Automatic emergency braking plays three shorter, higher-pitched attacks from the same recording, 150 ms apart. The burst follows the start of braking and finishes even if the brake releases early. Turning off the ignition silences it. Both warnings follow the instrument panel as the driver looks around. The BMW recording below does not identify the original warning or model. The game uses its own AEB cadence.
 
 At the console lever’s detent, the browser layers the switch recording with a short excerpt from the recorded Elise linkage. The lighter click 105 ms later follows the spring return. A successful gear change can then add its own transmission sound. The paddle switches keep their individual left and right positions.
 
