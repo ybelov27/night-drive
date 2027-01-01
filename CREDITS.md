@@ -85,6 +85,18 @@ The tarmac includes Poly Haven’s [Aerial Asphalt 01 by Rob Tuytel](https://pol
 
 The forest highway uses the 1K color and height maps from [Cliff Side](https://polyhaven.com/a/cliff_side), photographed by James Ray Cock and Dario Barresi and processed by Jenelle van Heerden. Poly Haven distributes the scan under [CC0](https://polyhaven.com/license). The game cools the sedimentary rock's original color to suggest the gray stone of the Hudson Highlands. A displaced mesh forms the stepped ledges. The shader wraps the scan over the broken ends and uses the height map to light small fractures and settle snow on upward-facing surfaces.
 
+## Forest rally
+
+The rally road uses local 1K JPEGs recompressed from three [CC0](https://polyhaven.com/license) Poly Haven scans. Rob Tuytel's [Rocks Ground 08](https://polyhaven.com/a/rocks_ground_08) supplies the muddy bed's color, OpenGL normals, displacement and roughness. His [Red Dirt Mud 01](https://polyhaven.com/a/red_dirt_mud_01) adds a second scale of gravel color and normals. [Mud Forest by eye-candy.xyz](https://polyhaven.com/a/mud_forest) supplies the leaf litter on the shoulders.
+
+The browser simulation presses four tire patches into a signed height field at 6.25 cm intervals along each wheel's path. Load, slip and the local mud depth control how much soil compacts and how much piles up beside the cut. The field persists across laps until the drive resets. Grip samples the same field that displaces vertices and changes the normals under the water film. Only the nearest 128 m is uploaded to the GPU. Standing water uses a depth threshold, rain ripples and the reflected scene. The model approximates compaction and drainage without simulating fluid flow.
+
+### Mud on the body
+
+The body coat follows the existing E92 panel and wheel geometry. Each wheel carries its own rotating layer. The rocker panels, wheel openings and rear bumper get the heaviest deposits. A lighter film reaches the upper doors, pillars, roof and hood. Raised clumps attach to sampled surface triangles and protrude by up to a few centimeters. A separate spray film sweeps up the lower corners of the rear window and traces the rims of the tail lamps. The center of the window, lamp emitters, plate and interior stay clear.
+
+A repeatable impact texture separates splash cores, gravity runs and drying edges. The shader changes thickness, normal, base color and roughness as the simulated load and moisture change. Each patch responds most strongly to the nearest wheel’s simulated load, so one-sided puddles leave asymmetric deposits. Individual clump locations are seeded from the body geometry, so the shader does not have to track every droplet through a collision with the car.
+
 
 The MIT License
 
