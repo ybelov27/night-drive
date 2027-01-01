@@ -4,6 +4,8 @@
 
 Click **Start engine** or press **Enter** to watch all four needles sweep. Use **W** to accelerate. On the highway, steer left from the shoulder with **A**. Press **G** to watch a drive. Hold **Shift** to focus on the windshield. Use **WASD** or **arrow keys** to take over, **7** to switch between Cabin and Hood, **C** to change your seat, **Z** to inspect the instruments and **?** to see all controls. Change weather and lighting with **N**. Open **M** to play your own music. Selected audio stays in your browser.
 
+**Multiplayer.** Open Multiplayer with **8**, create a room and share its eight-character code. Up to four cars can drive together. Each car starts in its own shoulder bay. The host sets the time and weather. Use **[** and **]** to signal and **\** for hazards. Drive solo without connecting to a room.
+
 **Rally.** Choose **Settings → Car → Route → Rally** for a forest stage with gravel tires, short gearing and eight timed sectors. Start in the center of the track. Look for orange jump flags, seven tabletop ramps and two pairs of rollers. Try the first of 19 crests about 206 m from the starting position. Cross it slowly, then try again near 60 km/h in Hood view. Watch the nose rise on takeoff and dip as the suspension compresses on landing. Clip a marker post and it tumbles, dropping any attached tape. Listen for loose gravel bouncing off the windshield.
 
 **Back to 9W.** Watch for the 350 m countdown near 2.0, 7.0 and 12.1 km. Steer under the green 9W arrow on the right of the covered bridge. Hold that lane through the middle, then merge left on the Bear Creek ramp. To continue the stage, stay under the chequered flag. In the demo, steering takes back control.

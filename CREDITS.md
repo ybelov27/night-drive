@@ -10,7 +10,7 @@ Web Audio and the native mixer advance the pull and overrun recordings together.
 
 A second 3.7-second sample holds two independent mono sources. The left channel carries impact-rich BMW 320 idle noise, using the settled part of the starter recording. The right blends short sections of BMW M3 and GranTurismo launches. Both have narrow engine tones removed before overlap mixing. The valve-cover rattle is strongest as the starter catches, at idle and when lifting off. The airbox breath swells when opening the throttle. Their independent playback speeds vary with RPM, so holding a steady rev does not repeat the same mechanical detail on every two-second engine loop. These layers approximate an E92 cockpit using the credited recordings. They are not isolated microphone tracks from an S65.
 
-A pressure envelope fills over 58 ms and decays over 145 ms. The difference between throttle demand and this envelope brings out intake noise on a sudden press and exhaust on release. The 104 ms upshift reduces intake torque, keeps the exhaust audible and briefly reloads the intake as the clutch engages. The side glass returns two short, unequal reflections that fade as the window opens. These effects run on the vehicle bus. Music keeps its independent volume and processing.
+A pressure envelope fills over 58 ms and decays over 145 ms. The difference between throttle demand and this envelope brings out intake noise on a sudden press and exhaust on release. The 104 ms upshift reduces intake torque, keeps the exhaust audible and briefly reloads the intake as the clutch engages. Four delayed reflections place the engine inside the cabin. The intake and exhaust arrive at each ear with separate delays and levels. Opening the window lets in more exhaust sound, while the hood view favors the intake. These effects run on the vehicle bus. Music keeps its independent volume and processing.
 
 ### Browser performance tune
 
@@ -102,6 +102,40 @@ The browser simulation presses four tire patches into a signed height field at 6
 The body coat follows the existing E92 panel and wheel geometry. Each wheel carries its own rotating layer. The rocker panels, wheel openings and rear bumper get the heaviest deposits. A lighter film reaches the upper doors, pillars, roof and hood. Raised clumps attach to sampled surface triangles and protrude by up to a few centimeters. A separate spray film sweeps up the lower corners of the rear window and traces the rims of the tail lamps. The center of the window, lamp emitters, plate and interior stay clear.
 
 A repeatable impact texture separates splash cores, gravity runs and drying edges. The shader changes thickness, normal, base color and roughness as the simulated load and moisture change. Each patch responds most strongly to the nearest wheel’s simulated load, so one-sided puddles leave asymmetric deposits. Individual clump locations are seeded from the body geometry, so the shader does not have to track every droplet through a collision with the car.
+
+
+“racing Helmet” by nico67 (https://sketchfab.com/nNiCo67)
+https://sketchfab.com/3d-models/racing-helmet-053c3092297c4054be87e10844d76861
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+Unmodified GLB from Objaverse, Allen Institute for AI.
+https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-110/053c3092297c4054be87e10844d76861.glb
+
+Adapted for Night Drive. Refitted the shell and added new paint, visor, hardware and detailing.
+
+
+MIT License
+
+Copyright (c) 2016-2024 Arseny Kapoulkine
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 
 
 The MIT License
