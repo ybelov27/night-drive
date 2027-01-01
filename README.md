@@ -4,13 +4,15 @@
 
 Click **Start engine** or press **Enter** to watch all four needles sweep. Use **W** to accelerate. On the highway, steer left from the shoulder with **A**. Press **G** to watch a drive. Hold **Shift** to focus on the windshield. Use **WASD** or **arrow keys** to take over, **7** to switch between Cabin and Hood, **C** to change your seat, **Z** to inspect the instruments and **?** to see all controls. Change weather and lighting with **N**. Open **M** to play your own music. Selected audio stays in your browser.
 
-**Rally.** Choose **Settings → Car → Route → Rally** for a closed forest stage with gravel tires, short gearing and eight timed sectors. Start in the center of the track. Look for orange jump flags, seven tabletop ramps and two pairs of rollers. Try the first of 19 crests about 206 m from the starting position. Cross it slowly, then try again near 60 km/h in Hood view. Watch the nose rise on takeoff and dip as the suspension compresses on landing. Clip a marker post and it tumbles, dropping any attached tape. Listen for loose gravel bouncing off the windshield.
+**Rally.** Choose **Settings → Car → Route → Rally** for a forest stage with gravel tires, short gearing and eight timed sectors. Start in the center of the track. Look for orange jump flags, seven tabletop ramps and two pairs of rollers. Try the first of 19 crests about 206 m from the starting position. Cross it slowly, then try again near 60 km/h in Hood view. Watch the nose rise on takeoff and dip as the suspension compresses on landing. Clip a marker post and it tumbles, dropping any attached tape. Listen for loose gravel bouncing off the windshield.
+
+**Back to 9W.** Keep right through the marked covered bridges near 2.0, 7.0 or 12.1 km to reach the highway. Hold the centre or left to stay in the rally. Merge left on the Bear Creek ramp.
 
 **Off the track.** You can steer past the marker posts on either side of the rally course. The grass slows you down. Watch for trees, rocks, timber stacks and bridge rails. If you stop against an obstacle, hold **S** to back away.
 
 **Deep mud.** Too much throttle at low speed can bury the rear wheels. Release **W**, hold **S** for about two seconds to back out, then use **W** again. With analog pedals, ease down to about a third of the throttle.
 
-**Muddy glass.** Mud builds up in raised ridges. **V** cycles Auto, Slow, Fast and Off. The blades move loose mud but leave bonded clay. With the engine running, press **I**, click **R3** or tap the washer button to spray fluid and run three cycles, even in Off. The blades clean only within their arcs. Use **O** to lower and raise the driver’s window so the door seal scrapes off mud.
+**Muddy glass.** Mud builds up in raised ridges. **V** cycles Auto, Slow, Fast, Max and Off. The blades move loose mud but leave bonded clay. With the engine running, press **I**, click **R3** or tap the washer button to spray fluid and run three cycles, even in Off. The blades clean only within their arcs. Use **O** to lower and raise the driver’s window so the door seal scrapes off mud.
 
 Tap the shifter in the top bar or press **T** to switch between **Paddles** and the sequential **Stick**. Your browser remembers the choice. Press **Q** to shift down and **E** to shift up. Both wait for the hand to reach the control. Use **1** for Drive, **2** for Sport and **3** for Manual. On touchscreens, Manual adds − and + beside the steering controls. Under **Settings → Car**, switch emergency braking, traction control and anti-lock braking independently.
 
@@ -19,6 +21,8 @@ Tap the shifter in the top bar or press **T** to switch between **Paddles** and 
 **Emergency braking.** Under **? → Car → Driver assists**, enable **AEB in Sport** for Sport automatic and Sport manual. It’s off by default. Your browser saves this setting separately from Drive. A red car appears above the projected speed when a collision threatens. Its brake lamps brighten as braking builds. At high closing speeds, AEB may only soften the impact.
 
 In **Settings → Car → Startup & warnings**, choose your own welcome music and alerts. Clips stay in your browser, separate from stereo tracks.
+
+**Frame rate.** On most screens the game starts at native resolution and switches to Auto if it keeps missing frames. Choose **Settings → Display → Native** to lock full resolution. Your browser remembers the rendering preset you pick.
 
 **Wet driving.** In rain, try the left lane just past the start. The splash follows the tires that hit water. Cars ahead can throw spray onto your windshield. Auto wipers respond to heavy hits. Press **V** to switch wiper modes.
 
