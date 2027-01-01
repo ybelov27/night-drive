@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#06090e">
 <meta name="referrer" content="no-referrer">
-<link rel="preload" as="script" href="./drive-f6402adb5804e7.js">
+<link rel="preload" as="script" href="./drive-6ff4e1271f82fc.js">
 <meta name="night-drive-mac" content="unreal.html">
-<meta name="description" content="A first-person night drive beside the Hudson. Change the weather or drop in your own music.">
+<meta name="description" content="Drive an E92 through the Hudson Highlands, along the waterfront or over a muddy forest rally stage.">
 <title>Night Drive · M3</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1118'/%3E%3Cpath d='M6 25Q2 8 16 8t10 17' fill='none' stroke='%23e8ded3' stroke-width='2'/%3E%3Cpath d='M16 21l7-10' stroke='%23ff6047' stroke-width='3'/%3E%3C/svg%3E">
 <style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -44,6 +44,7 @@ svg{display:block;flex-shrink:0}
 #gear.upshift{color:#ff5444}
 #rev{position:relative;height:clamp(3px,.082em,7px);margin-top:.19em;transform:skewX(-23deg);mask-image:repeating-linear-gradient(90deg,#000 0 3.68%,transparent 3.68% 4.7619%);-webkit-mask-image:repeating-linear-gradient(90deg,#000 0 3.68%,transparent 3.68% 4.7619%);background:linear-gradient(90deg,#f6f7fa45 0% 76%,#ffc06e99 76% 90%,#f05247c2 90%)}
 #needle{position:absolute;inset:0;background:#f9f8f5;transform:scaleX(.31);transform-origin:left}
+#collision-lamp{position:absolute;right:0;bottom:calc(100% + .18em);width:.42em;height:auto;filter:drop-shadow(0 0 2px #f122133b)}
 #slip{position:absolute;top:calc(100% + .79em);font-size:.197em;letter-spacing:.14em;font-weight:550;color:#ffb262;text-transform:uppercase}
 .gearbox.seg{display:grid;grid-template-columns:44px 1fr 1fr 1.15fr 44px;margin-top:6px}
 .gearbox.seg button{padding-inline:1px;min-width:0}
@@ -154,9 +155,6 @@ input[type=range]::-moz-range-thumb{background:white;border:none;border-radius:5
 @media(max-height:545px){#ignition{bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font-size:12px;padding:10px 13px}}
 
 #readout.projected{visibility:hidden}
-#readout .speedline{text-shadow:0 .035em .04em #05090ae0,0 .04em .2em #03060899,0 0 .18em #bfe8ff24}
-#forward-alert{position:absolute;bottom:calc(100% + .2em);width:2.36em;left:.48em;fill:#ff422e;filter:drop-shadow(0 1px 1.5px #1f0402) drop-shadow(0 0 .09em #ff341579)}
-.gearbox~.hint{text-align:center}
 
 /* Let the road show through. Only the active sheet needs a blurred surface. */
 #tools{gap:3px;right:max(calc(var(--gutter) - 8px),env(safe-area-inset-right))}
@@ -262,6 +260,17 @@ input[type=range]::-moz-range-thumb{background:white;border:none;border-radius:5
 @media(max-height:356px) and (pointer:coarse){
   #sheet[data-tab=shift]{padding-block:8px}
   #sheet[data-tab=shift] .hint{display:none}
+}
+
+#wash-touch{display:none}
+@media (any-pointer:coarse){
+  #interface:not(.hide,.instruments,.paused) #tools:not(.busy)~#wash-touch:not([hidden]){
+    display:grid;position:absolute;place-items:center;pointer-events:auto;touch-action:manipulation;
+    right:max(var(--gutter),env(safe-area-inset-right));top:calc(max(var(--top),env(safe-area-inset-top)) + 50px);
+    width:46px;height:46px;border:1px solid #ffffff42;border-radius:50%;background:#1013176e
+  }
+  #wash-touch.wet{color:#96deff;background:#11293ac9}
+  #wash-touch svg{width:25px}
 }
 
 #interface #touch {
@@ -514,7 +523,7 @@ function meshFilter(bytes,reverse){
   }catch{
     fail('Download interrupted','Check the connection and reload to try again.')
   }
-})([{"name":"model-eca3007aea267a.bin","gz":true,"size":3891141,"table":[[0,13569164,"application/octet-stream",1]]},{"name":"model-edc8d41aa722fc.bin","gz":true,"size":492253,"table":[[1,1592180,"application/octet-stream",1]]},{"name":"model-afb8b18c4df4c9.bin","gz":true,"size":641904,"table":[[8,2347696,"application/octet-stream",1]]},{"name":"sound-f0efc7d2dff5ed.bin","gz":true,"size":4239432,"table":[[9,1536044,"audio/wave",0],[10,355244,"audio/wave",0],[11,293972,"audio/mpeg",0],[12,413016,"audio/mpeg",0],[13,229567,"audio/mpeg",0],[14,354729,"audio/mpeg",0],[15,486828,"audio/mpeg",0],[16,13843,"audio/mpeg",0],[17,27206,"audio/mpeg",0],[18,16980,"audio/mpeg",0],[19,11080,"audio/mpeg",0],[20,29269,"audio/mpeg",0],[21,139931,"audio/mpeg",0],[22,108606,"audio/mpeg",0],[23,16831,"audio/mpeg",0],[24,18871,"audio/mpeg",0],[25,8408,"audio/mpeg",0],[26,3948,"audio/mpeg",0],[27,11074,"audio/mpeg",0],[28,11519,"audio/mpeg",0],[29,8075,"audio/mpeg",0],[30,20988,"audio/mpeg",0],[31,22761,"audio/mpeg",0],[32,16119,"audio/mpeg",0],[33,10109,"audio/mpeg",0],[34,27341,"audio/mpeg",0],[35,5886,"audio/mpeg",0],[36,6199,"audio/mpeg",0],[37,2261,"audio/mpeg",0],[38,16605,"audio/mpeg",0],[39,8081,"audio/mpeg",0],[40,31720,"audio/mpeg",0],[41,33441,"audio/mpeg",0],[42,29247,"audio/mpeg",0],[43,40016,"audio/mpeg",0]]},{"name":"trim-f2183aee5b4d79.bin","gz":false,"size":4588840,"table":[[2,1033319,"image/jpeg",0],[3,1016986,"image/jpeg",0],[4,859756,"image/jpeg",0],[5,210785,"image/jpeg",0],[6,635143,"image/jpeg",0],[7,832851,"image/jpeg",0]]}],13853570,'./drive-f6402adb5804e7.js')
+})([{"name":"model-250715001032d1.bin","gz":true,"size":4519623,"table":[[0,16181884,"application/octet-stream",1]]},{"name":"model-edc8d41aa722fc.bin","gz":true,"size":492253,"table":[[1,1592180,"application/octet-stream",1]]},{"name":"model-afb8b18c4df4c9.bin","gz":true,"size":641904,"table":[[15,2347696,"application/octet-stream",1]]},{"name":"sound-f0efc7d2dff5ed.bin","gz":true,"size":4239432,"table":[[16,1536044,"audio/wave",0],[17,355244,"audio/wave",0],[18,293972,"audio/mpeg",0],[19,413016,"audio/mpeg",0],[20,229567,"audio/mpeg",0],[21,354729,"audio/mpeg",0],[22,486828,"audio/mpeg",0],[23,13843,"audio/mpeg",0],[24,27206,"audio/mpeg",0],[25,16980,"audio/mpeg",0],[26,11080,"audio/mpeg",0],[27,29269,"audio/mpeg",0],[28,139931,"audio/mpeg",0],[29,108606,"audio/mpeg",0],[30,16831,"audio/mpeg",0],[31,18871,"audio/mpeg",0],[32,8408,"audio/mpeg",0],[33,3948,"audio/mpeg",0],[34,11074,"audio/mpeg",0],[35,11519,"audio/mpeg",0],[36,8075,"audio/mpeg",0],[37,20988,"audio/mpeg",0],[38,22761,"audio/mpeg",0],[39,16119,"audio/mpeg",0],[40,10109,"audio/mpeg",0],[41,27341,"audio/mpeg",0],[42,5886,"audio/mpeg",0],[43,6199,"audio/mpeg",0],[44,2261,"audio/mpeg",0],[45,16605,"audio/mpeg",0],[46,8081,"audio/mpeg",0],[47,31720,"audio/mpeg",0],[48,33441,"audio/mpeg",0],[49,29247,"audio/mpeg",0],[50,40016,"audio/mpeg",0]]},{"name":"trim-3ee669e6d01a88.bin","gz":false,"size":8426662,"table":[[2,1033319,"image/jpeg",0],[3,1016986,"image/jpeg",0],[4,859756,"image/jpeg",0],[5,210785,"image/jpeg",0],[6,635143,"image/jpeg",0],[7,832851,"image/jpeg",0],[8,649991,"image/jpeg",0],[9,69647,"image/jpeg",0],[10,1036027,"image/jpeg",0],[11,313893,"image/jpeg",0],[12,617086,"image/jpeg",0],[13,826891,"image/jpeg",0],[14,324287,"image/jpeg",0]]}],18319874,'./drive-6ff4e1271f82fc.js')
 </script>
 </body>
 </html>
