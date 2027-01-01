@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c1016">
+<meta name="robots" content="noindex">
+<title>BMW M3 Coupé · E92 Competition</title>
+<meta property="og:title" content="BMW M3 Coupé · E92 Competition">
+<meta property="og:description" content="Rotate the model and see all eight studio renders.">
+<meta property="og:image" content="https://ybelov27.github.io/night-drive/e92/blue.jpg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0c1016;color:#f4f6fa;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1120px;margin:auto;padding:max(26px,env(safe-area-inset-top)) 18px 50px}
+header{display:flex;align-items:center;justify-content:space-between;margin:0 2px 19px}
+small{display:flex;align-items:center;gap:12px;letter-spacing:.18em;text-transform:uppercase;color:#c0c8d4;font-weight:600;font-size:10px}
+i{width:29px;height:10px;transform:skew(-27deg);margin-left:3px;background:linear-gradient(90deg,#64bbff 33%,#254dbc 33% 66%,#f33a48 66%)}
+h1{font-size:clamp(28px,4vw,42px);font-weight:600;letter-spacing:-.05em;margin:7px 0 0}
+a{color:inherit;text-decoration:none;display:block}
+header a{font-size:13px;color:#b2c5de;padding:14px 0 14px 8px}
+section{max-width:890px;margin:0 auto}
+#rotation{width:100%;cursor:grab;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:radial-gradient(ellipse at 48% 60%,#465772,#1a2330 63%,#111722)}
+#rotation:active{cursor:grabbing}
+img{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:10px}
+.controls{display:flex;align-items:center;justify-content:center;gap:12px;font-size:13px;color:#c2cbd9;height:58px}
+button{width:48px;height:46px;font-size:22px;border:none;background:none;color:white;cursor:pointer;touch-action:manipulation}
+#hint{text-align:center;min-width:134px}
+#photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,385px),1fr));gap:18px}
+figure{margin:0}
+figcaption{font-size:14px;font-weight:500;margin:9px 2px 4px;display:flex;justify-content:space-between;align-items:center;color:#e2e7f1}
+figcaption:after{content:"↗";color:#9faab9}
+a:focus-visible,button:focus-visible,img:focus-visible{outline:2px solid #68beff;outline-offset:3px}
+@media(min-width:750px){main{padding:40px}#photos{gap:26px}header{max-width:890px;margin:0 auto 24px}.controls{height:74px}}
+</style>
+</head>
+<body>
+<main>
+<header><div><small><i></i>E92 Competition</small><h1>BMW M3 Coupé</h1></div><a href="#photos">8 photos ↓</a></header>
+<section aria-label="360 degree view">
+<img id="rotation" draggable="false" src="turn/0.webp" alt="White E92 M3 on a rotating studio platform" width="1200" height="675" tabindex="0" fetchpriority="high">
+<div class="controls"><button aria-label="Rotate left" id="left">←</button><span id="hint">360° · Drag to rotate</span><button id="right" aria-label="Rotate right">→</button></div>
+</section>
+<div id="photos">
+<a href="blue.jpg"><figure><img width="1920" height="1080" loading="eager" src="blue.jpg" alt="BMW M3 E92 · Interlagos Blue"><figcaption>Interlagos Blue</figcaption></figure></a>
+<a href="rear.jpg"><figure><img width="1920" height="1080" loading="lazy" src="rear.jpg" alt="BMW M3 E92 · Mineral White · Rear"><figcaption>Mineral White · Rear</figcaption></figure></a>
+<a href="front.jpg"><figure><img width="1920" height="1080" loading="lazy" src="front.jpg" alt="BMW M3 E92 · Mineral White · Front"><figcaption>Mineral White · Front</figcaption></figure></a>
+<a href="side.jpg"><figure><img width="1920" height="1080" loading="lazy" src="side.jpg" alt="BMW M3 E92 · Side profile"><figcaption>Side profile</figcaption></figure></a>
+<a href="wheel.jpg"><figure><img width="1920" height="1080" loading="lazy" src="wheel.jpg" alt="BMW M3 E92 · 359M wheel & brakes"><figcaption>359M wheel & brakes</figcaption></figure></a>
+<a href="high.jpg"><figure><img width="1920" height="1080" loading="lazy" src="high.jpg" alt="BMW M3 E92 · Carbon roof"><figcaption>Carbon roof</figcaption></figure></a>
+<a href="nose.jpg"><figure><img width="1920" height="1080" loading="lazy" src="nose.jpg" alt="BMW M3 E92 · Headlights & grille"><figcaption>Headlights & grille</figcaption></figure></a>
+<a href="tail.jpg"><figure><img width="1920" height="1080" loading="lazy" src="tail.jpg" alt="BMW M3 E92 · Tail lights & quad exhaust"><figcaption>Tail lights & quad exhaust</figcaption></figure></a>
+</div>
+</main>
+<script>
+const view=document.querySelector('#rotation')
+const frames=new Map()
+let angle=0,active=null
+function request(index){
+  const n=(index+72)%72
+  if(frames.has(n))return
+  const frame=new Image()
+  frames.set(n,frame)
+  frame.onload=()=>{if(angle===n)view.src=frame.src}
+  frame.onerror=()=>frames.delete(n)
+  frame.src='turn/'+n+'.webp'
+}
+function show(index){
+  angle=(index%72+72)%72
+  request(angle)
+  const frame=frames.get(angle)
+  if(frame.complete&&frame.naturalWidth)view.src=frame.src
+  for(let d=1;d<=4;d++){request(angle+d);request(angle-d)}
+}
+function preload(){
+  if(frames.size>28)return
+  for(let k=1;k<=36;k++){request(angle+k);request(angle-k)}
+}
+view.onpointerdown=e=>{
+  if(active || !e.isPrimary)return
+  active={x:e.clientX,start:angle,id:e.pointerId}
+  view.setPointerCapture(e.pointerId)
+  preload()
+}
+view.onpointermove=e=>{
+  if(active&&active.id===e.pointerId)show(active.start+Math.round((active.x-e.clientX)*38/view.clientWidth))
+}
+view.onlostpointercapture=()=>{active=null}
+view.onkeydown=e=>{
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();show(angle+(e.key==='ArrowLeft'?-1:1))}
+}
+document.querySelector('#left').onclick=()=>show(angle-6)
+document.querySelector('#right').onclick=()=>show(angle+6)
+window.addEventListener('load',()=>show(angle),{once:true})
+</script>
+</body>
+</html>
