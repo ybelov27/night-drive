@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#06090e">
 <meta name="referrer" content="no-referrer">
-<link rel="preload" as="script" href="./drive-2e9f1180f86e98.js">
+<link rel="preload" as="script" href="./drive-6c74d8a3913ea7.js">
 <meta name="night-drive-mac" content="unreal.html">
 <meta name="description" content="Drive an E92 through the Hudson Highlands, along the waterfront or over a muddy forest rally stage.">
 <title>Night Drive · M3</title>
@@ -336,6 +336,82 @@ input[type=range]::-moz-range-thumb{background:white;border:none;border-radius:5
   #wash-touch svg{width:25px}
 }
 
+/* Multiplayer shares the toolbar and panel with the car controls. Keep the
+   room code inside the panel and only show occupancy once on the road. */
+#tools #rooms{display:flex;align-items:center;justify-content:center;gap:7px;text-shadow:0 1px 3px #000b;font-size:clamp(12px,.9vw,17px);font-weight:520}
+#rooms span{display:none;font-variant-numeric:tabular-nums}
+#tools #rooms[data-state=ready] svg{color:#99efcb}
+#tools #rooms:is([data-state=connecting],[data-state=reconnecting]) svg{color:var(--accent)}
+@media(min-width:736px){
+  #tools #rooms:is(.cold,[data-state=ready]){width:auto;padding:0 12px}
+  #rooms:is(.cold,[data-state=ready]) span{display:block}
+}
+@media(max-width:735px){
+  #rooms[data-state=ready] span{display:block;position:absolute;bottom:0;font-weight:590;font-size:10px}
+  #rooms[data-state=ready] svg{translate:0 -4px}
+}
+@media(max-width:540px){
+  #tools:has(>#rooms:not([hidden]))~#run{max-width:calc(100vw - var(--inset-right) - max(var(--gutter),env(safe-area-inset-left)) - 5 * var(--control) - 22px)}
+}
+@media(max-width:385px){
+  #tools:has(>#rooms:not([hidden]))~#run{top:calc(var(--inset-top) + var(--control) + 18px);max-width:calc(100vw - 36px)}
+  #tools:has(>#rooms:not([hidden]))~#run:not([hidden])~#frames{top:calc(var(--inset-top) + var(--control) + 90px)}
+}
+#sheet[data-tab=rooms]{width:min(calc(100vw - 28px),340px);scroll-padding-top:68px}
+#room-panel{font-size:13px}
+#room-panel button{min-height:42px;font-weight:550;white-space:nowrap}
+#room-panel .action{border-radius:9px}
+#room-panel .room-primary{background:var(--accent);color:#29190e}
+#room-panel .room-primary:hover{background:#ffc092}
+#room-panel .room-primary:active{background:#f6a36d}
+#room-panel .hint{margin:0 0 14px;font-size:13px}
+#room-start .hint{max-width:31ch}
+#room-join{margin-top:17px;padding-top:15px;border-top:1px solid var(--line)}
+#room-join label{display:block;font-weight:520;margin:0 0 9px}
+#room-panel .room-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#room-code{font-size:16px;width:100%;min-width:0;flex:1;padding:10px 12px;height:42px;background:#0003;border:1px solid #ffffff33;border-radius:9px;font-variant-numeric:tabular-nums;text-transform:uppercase;letter-spacing:.095em;user-select:text;-webkit-user-select:text}
+#room-code::placeholder{color:#fff8}
+#room-code[aria-invalid=true]{border-color:#fda285}
+#room-join button{width:auto;gap:4px;padding-inline:20px 13px}
+#room-panel #room-error{margin:10px 0 0;color:#ffb798}
+#room-error:empty{display:none}
+#room-pending p{line-height:1.45;margin-bottom:16px}
+#room-role{display:flex;align-items:center;gap:7px}
+#room-role::before{content:"";height:7px;width:7px;border-radius:50%;background:#99efcb}
+#room-count{color:#d7d9dc}
+#room-panel .room-invite{padding:5px 4px 5px 14px;margin:14px 0 10px;background:#0003;border:1px solid #ffffff24;border-radius:10px}
+#room-invite{font:580 21px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.05em;user-select:all;-webkit-user-select:all;white-space:nowrap}
+#room-copy,#room-leave{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--accent);padding:0 11px;border-radius:7px}
+#room-copy svg{width:16px}
+#room-leave{color:#ebedef}
+#room-leave:hover,#room-copy:hover{background:#ffffff12}
+@media(pointer:coarse){
+  #room-panel button,#room-code{min-height:44px}
+  #sheet[data-tab=rooms] header .icon{width:44px;height:44px;margin-block:-7px}
+}
+@media(max-height:545px){
+  #sheet[data-tab=rooms] .sheet-top{margin-bottom:8px;padding-top:10px}
+  #sheet[data-tab=rooms] header{margin-bottom:6px}
+  #room-panel .hint{margin-bottom:9px;font-size:12px}
+  #room-join{margin-top:9px;padding-top:8px}
+  #room-join label{margin-bottom:5px}
+  #room-panel .room-invite{margin-block:7px}
+}
+/* A short landscape screen still needs both pedals below the panel. */
+@media(max-height:420px) and (min-width:480px){
+  #sheet[data-tab=rooms]{width:426px;padding:10px 14px;left:auto;translate:none;scroll-padding-top:46px}
+  #sheet[data-tab=rooms] .sheet-top{margin:-10px -14px 8px;padding:10px 14px 0;top:-11px}
+  #sheet[data-tab=rooms] header{margin:0 -4px 6px 0}
+  #room-start,#room-active{display:grid;grid-template-columns:minmax(0,1fr) 126px;align-items:center;column-gap:12px}
+  #room-start .hint{grid-column:1/-1;max-width:none;font-size:12px}
+  #room-join{grid-column:1;grid-row:2;margin:0;padding:0;border:0}
+  #room-create{grid-column:2;grid-row:2;align-self:end}
+  #room-panel #room-error{margin-top:6px}
+  #room-active>.room-row:last-child{grid-row:1/4;grid-column:2;flex-direction:column;gap:4px}
+  #room-panel .room-invite{padding-block:0;margin-block:5px}
+  #room-panel #room-hint{margin:0;font-size:12px}
+}
+
 #interface #touch {
   display:none;
   position:absolute;
@@ -462,7 +538,7 @@ input[type=range]::-moz-range-thumb{background:white;border:none;border-radius:5
 <main id="interface"></main>
 <div id="start" role="status"><span>Night Drive</span><i></i><small></small></div>
 <noscript>Enable JavaScript to start the drive.</noscript>
-<!-- Includes Three.js. The MIT License
+<!-- Includes Three.js, meshoptimizer and an adapted helmet. The MIT License
 
 Copyright © 2010-2025 three.js authors
 
@@ -483,6 +559,40 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
+
+
+MIT License
+
+Copyright (c) 2016-2024 Arseny Kapoulkine
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+“racing Helmet” by nico67 (https://sketchfab.com/nNiCo67)
+https://sketchfab.com/3d-models/racing-helmet-053c3092297c4054be87e10844d76861
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+Unmodified GLB from Objaverse, Allen Institute for AI.
+https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-110/053c3092297c4054be87e10844d76861.glb
+
+Adapted for Night Drive. Refitted the shell and added new paint, visor, hardware and detailing.
  -->
 <script>
 function meshFilter(bytes,reverse){
@@ -581,7 +691,7 @@ function meshFilter(bytes,reverse){
   }catch{
     fail('Download interrupted','Check the connection and reload to try again.')
   }
-})([{"name":"model-a955d11552ed4d.bin","gz":true,"size":4106536,"table":[[0,13358596,"application/octet-stream",1]]},{"name":"model-edc8d41aa722fc.bin","gz":true,"size":492253,"table":[[1,1592180,"application/octet-stream",1]]},{"name":"model-afb8b18c4df4c9.bin","gz":true,"size":641904,"table":[[15,2347696,"application/octet-stream",1]]},{"name":"sound-f0efc7d2dff5ed.bin","gz":true,"size":4239432,"table":[[16,1536044,"audio/wave",0],[17,355244,"audio/wave",0],[18,293972,"audio/mpeg",0],[19,413016,"audio/mpeg",0],[20,229567,"audio/mpeg",0],[21,354729,"audio/mpeg",0],[22,486828,"audio/mpeg",0],[23,13843,"audio/mpeg",0],[24,27206,"audio/mpeg",0],[25,16980,"audio/mpeg",0],[26,11080,"audio/mpeg",0],[27,29269,"audio/mpeg",0],[28,139931,"audio/mpeg",0],[29,108606,"audio/mpeg",0],[30,16831,"audio/mpeg",0],[31,18871,"audio/mpeg",0],[32,8408,"audio/mpeg",0],[33,3948,"audio/mpeg",0],[34,11074,"audio/mpeg",0],[35,11519,"audio/mpeg",0],[36,8075,"audio/mpeg",0],[37,20988,"audio/mpeg",0],[38,22761,"audio/mpeg",0],[39,16119,"audio/mpeg",0],[40,10109,"audio/mpeg",0],[41,27341,"audio/mpeg",0],[42,5886,"audio/mpeg",0],[43,6199,"audio/mpeg",0],[44,2261,"audio/mpeg",0],[45,16605,"audio/mpeg",0],[46,8081,"audio/mpeg",0],[47,31720,"audio/mpeg",0],[48,33441,"audio/mpeg",0],[49,29247,"audio/mpeg",0],[50,40016,"audio/mpeg",0]]},{"name":"trim-3ee669e6d01a88.bin","gz":false,"size":8426662,"table":[[2,1033319,"image/jpeg",0],[3,1016986,"image/jpeg",0],[4,859756,"image/jpeg",0],[5,210785,"image/jpeg",0],[6,635143,"image/jpeg",0],[7,832851,"image/jpeg",0],[8,649991,"image/jpeg",0],[9,69647,"image/jpeg",0],[10,1036027,"image/jpeg",0],[11,313893,"image/jpeg",0],[12,617086,"image/jpeg",0],[13,826891,"image/jpeg",0],[14,324287,"image/jpeg",0]]}],17906787,'./drive-2e9f1180f86e98.js')
+})([{"name":"model-a955d11552ed4d.bin","gz":true,"size":4106536,"table":[[0,13358596,"application/octet-stream",1]]},{"name":"model-edc8d41aa722fc.bin","gz":true,"size":492253,"table":[[1,1592180,"application/octet-stream",1]]},{"name":"model-afb8b18c4df4c9.bin","gz":true,"size":641904,"table":[[15,2347696,"application/octet-stream",1]]},{"name":"sound-f0efc7d2dff5ed.bin","gz":true,"size":4239432,"table":[[16,1536044,"audio/wave",0],[17,355244,"audio/wave",0],[18,293972,"audio/mpeg",0],[19,413016,"audio/mpeg",0],[20,229567,"audio/mpeg",0],[21,354729,"audio/mpeg",0],[22,486828,"audio/mpeg",0],[23,13843,"audio/mpeg",0],[24,27206,"audio/mpeg",0],[25,16980,"audio/mpeg",0],[26,11080,"audio/mpeg",0],[27,29269,"audio/mpeg",0],[28,139931,"audio/mpeg",0],[29,108606,"audio/mpeg",0],[30,16831,"audio/mpeg",0],[31,18871,"audio/mpeg",0],[32,8408,"audio/mpeg",0],[33,3948,"audio/mpeg",0],[34,11074,"audio/mpeg",0],[35,11519,"audio/mpeg",0],[36,8075,"audio/mpeg",0],[37,20988,"audio/mpeg",0],[38,22761,"audio/mpeg",0],[39,16119,"audio/mpeg",0],[40,10109,"audio/mpeg",0],[41,27341,"audio/mpeg",0],[42,5886,"audio/mpeg",0],[43,6199,"audio/mpeg",0],[44,2261,"audio/mpeg",0],[45,16605,"audio/mpeg",0],[46,8081,"audio/mpeg",0],[47,31720,"audio/mpeg",0],[48,33441,"audio/mpeg",0],[49,29247,"audio/mpeg",0],[50,40016,"audio/mpeg",0]]},{"name":"trim-3ee669e6d01a88.bin","gz":false,"size":8426662,"table":[[2,1033319,"image/jpeg",0],[3,1016986,"image/jpeg",0],[4,859756,"image/jpeg",0],[5,210785,"image/jpeg",0],[6,635143,"image/jpeg",0],[7,832851,"image/jpeg",0],[8,649991,"image/jpeg",0],[9,69647,"image/jpeg",0],[10,1036027,"image/jpeg",0],[11,313893,"image/jpeg",0],[12,617086,"image/jpeg",0],[13,826891,"image/jpeg",0],[14,324287,"image/jpeg",0]]}],17906787,'./drive-6c74d8a3913ea7.js')
 </script>
 </body>
 </html>
